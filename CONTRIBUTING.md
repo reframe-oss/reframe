@@ -172,6 +172,10 @@ can't explain itself, and no leftover `console.log`.
   run `node scripts/serve-isolated.mjs`.
 - **Memory.** Exports can use a lot of memory; close other tabs and keep a few
   small test clips around (`scripts/make-fixtures.sh` makes some).
+- **Keep `--webpack` in the scripts.** `dev` and `build` run with `--webpack`
+  because `next.config.ts` sets a Webpack `resolve.fallback` (`fs: false`) that
+  FFmpeg.wasm needs; Next.js 16 defaults to Turbopack, which ignores that block
+  and breaks the WASM load without a visible error. See `package.json`.
 - **Environment variables** are read at startup: restart `bun run dev` after
   editing `.env.local` (see `.env.example`).
 - Useful tools: [React DevTools](https://react.dev/learn/react-developer-tools),
