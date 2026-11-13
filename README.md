@@ -44,6 +44,20 @@ cross-origin isolated (the `Cross-Origin-Opener-Policy` and
 Reframe uses the faster multi-threaded FFmpeg; otherwise it falls back to the
 single-threaded build. The details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+| Shortcut | Action |
+|----------|--------|
+| Ctrl+Shift+E / Cmd+Shift+E | Export video |
+| Ctrl+Z / Cmd+Z | Undo the last edit |
+| Ctrl+Y or Ctrl+Shift+Z / Shift+Cmd+Z | Redo |
+| Space | Play/pause video preview |
+| M | Toggle audio mute |
+| R | Reset all settings |
+| Escape | Cancel export |
+| 1–9 | Switch preset by index |
+| I | Set trim in-point |
+| O | Set trim out-point |
+| ? | Toggle keyboard shortcuts panel |
+
 ## Quick start
 
 You need [Bun](https://bun.sh) 1.x and Node.js 20.9 or newer.
