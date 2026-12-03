@@ -33,6 +33,34 @@ export interface TextOverlay {
   box?: boolean;
 }
 
+function isTextOverlay(value: unknown): boolean {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
+  const overlay = value as Record<string, unknown>;
+
+  return (
+    typeof overlay.id === "string" &&
+    typeof overlay.text === "string" &&
+    typeof overlay.x === "number" &&
+    Number.isFinite(overlay.x) &&
+    typeof overlay.y === "number" &&
+    Number.isFinite(overlay.y) &&
+    typeof overlay.fontSize === "number" &&
+    Number.isFinite(overlay.fontSize) &&
+    typeof overlay.color === "string" &&
+    (
+      overlay.fontFamily === undefined ||
+      typeof overlay.fontFamily === "string"
+    ) &&
+    (
+      overlay.fontPath === undefined ||
+      typeof overlay.fontPath === "string"
+    )
+  );
+}
+
 export interface EditRecipe {
   preset: string;
   customWidth: number;
@@ -184,6 +212,8 @@ export function isValidRecipe(value: unknown): value is EditRecipe {
     if (overlay.end !== undefined && (typeof overlay.end !== "number" || !isFinite(overlay.end) || overlay.end <= (overlay.start ?? 0))) return false;
     if (overlay.box !== undefined && typeof overlay.box !== "boolean") return false;
   }
+
+  if (!v.textOverlays.every(isTextOverlay)) return false;
 
   return true;
 }
