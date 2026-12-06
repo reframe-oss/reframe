@@ -39,15 +39,13 @@ function RatioBox({
       : [Math.max(4, Math.round(MAX * ratio)), MAX];
 
   return (
-    <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center">
-      <span
-        className={cn(
-          "rounded-[2px] border-[1.5px]",
-          active ? "border-[var(--selected)]" : "border-[var(--muted)] opacity-60",
-        )}
-        style={{ width: w, height: h }}
-      />
-    </span>
+    <div
+      className={cn(
+        "border-2 flex-shrink-0 rounded-sm transition-colors",
+        active ? "border-film-600" : "border-white/40",
+      )}
+      style={{ width: w, height: h }}
+    />
   );
 }
 
@@ -89,6 +87,36 @@ export default function PresetSelector({ recipe, onChange }: Props) {
 
   return (
     <div className="space-y-3">
+      {/* Quick-action row */}
+      <div className="grid grid-cols-5 gap-1.5">
+        {QUICK_ACTIONS.map(({ preset, label, platform, icon }) => {
+          const isActive = recipe.preset === preset;
+          return (
+            <button
+              key={`${preset}-${label}`}
+              type="button"
+              aria-label={`${platform} ${label}`}
+              aria-pressed={isActive}
+              onClick={() => onChange({ preset })}
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-lg border text-center transition-all duration-150 cursor-pointer hover:scale-[1.04] active:scale-[0.97]",
+                isActive
+                  ? "border-film-500 bg-film-50 text-film-600"
+                  : "border-slate-200 bg-slate-50 text-[var(--text)] dark:border-white/25 dark:bg-white/5 hover:border-film-400 hover:bg-film-50/50 dark:hover:bg-white/10 hover:text-film-600",
+              )}
+            >
+              {icon}
+              <span className={cn(
+                "text-[9px] font-heading font-bold uppercase tracking-wide leading-none",
+                isActive ? "text-film-700" : "text-[var(--text)]",
+              )}>
+                {label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="relative">
         <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
           <Search size={14} className="text-[var(--muted)]" />
@@ -123,7 +151,12 @@ export default function PresetSelector({ recipe, onChange }: Props) {
                 // the platform is part of the name too.
                 aria-label={`${preset.label.replaceAll(":", " is to ")} output ratio, ${preset.platform}`}
                 aria-pressed={active}
-                className="choice flex min-h-[44px] min-w-0 items-center gap-2 px-2.5 py-1.5 text-left"
+                className={cn(
+                  "min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1.5 p-3 rounded-lg border text-center transition-all duration-150 cursor-pointer hover:scale-[1.02] active:scale-[0.98]",
+                  active
+                    ? "border-film-500 bg-film-50"
+                    : "border-slate-200 bg-slate-50 dark:border-white/25 dark:bg-white/5 hover:border-film-400 hover:bg-film-50/50 dark:hover:bg-white/10 hover:shadow-sm",
+                )}
               >
                 <RatioBox
                   width={preset.width}
@@ -149,7 +182,12 @@ export default function PresetSelector({ recipe, onChange }: Props) {
           title="Custom — Set your own dimensions"
           aria-pressed={recipe.preset === "custom"}
           onClick={() => handlePresetSelect("custom")}
-          className="choice flex min-h-[44px] min-w-0 items-center gap-2 px-2.5 py-1.5 text-left"
+          className={cn(
+            "min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1.5 p-3 rounded-lg border text-center transition-all duration-150 cursor-pointer hover:scale-[1.02] active:scale-[0.98]",
+            recipe.preset === "custom"
+              ? "border-film-500 bg-film-50"
+              : "border-slate-200 bg-slate-50 dark:border-white/25 dark:bg-white/5 hover:border-film-400 hover:bg-film-50/50 dark:hover:bg-white/10 hover:shadow-sm",
+          )}
         >
           <Settings2
             size={18}
