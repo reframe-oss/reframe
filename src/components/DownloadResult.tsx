@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useState, useEffect } from "react";
 import { ExportResult, isAudioFormat } from "@/lib/types";
 import { formatBytes } from "@/lib/utils";
@@ -28,6 +30,7 @@ interface Props {
 }
 
 export default function DownloadResult({ result, onReset, soundOnCompletion, onToggleSound }: Props) {
+  const { t: tr } = useTranslation();
   const audioOnly = isAudioFormat(result.format);
   const defaultName = audioOnly ? "reframe_audio" : `reframe_${result.width}x${result.height}`;
   const [name, setName] = useState(defaultName);
@@ -50,7 +53,7 @@ export default function DownloadResult({ result, onReset, soundOnCompletion, onT
     }
   }, [soundOnCompletion]);
   const handleReset = () => {
-    if (window.confirm("This will clear the current video and all settings. Continue?")) {
+    if (window.confirm(tr("This will clear the current video and all settings. Continue?"))) {
       onReset();
     }
   };
@@ -76,9 +79,9 @@ export default function DownloadResult({ result, onReset, soundOnCompletion, onT
             <Check size={16} />
           </span>
           <div>
-            <p className="serif text-3xl leading-tight text-[var(--text)]">Export complete</p>
+            <p className="serif text-3xl leading-tight text-[var(--text)]">{tr("Export complete")}</p>
             <p className="tabular mt-1 text-xs text-[var(--muted)]">
-              {result.format.toUpperCase()} · {audioOnly ? "sound only" : `${result.width} × ${result.height}`} ·{" "}
+              {result.format.toUpperCase()} · {tr(audioOnly ? "sound only" : `${result.width} × ${result.height}`)} ·{" "}
               {formatBytes(result.size)}
               {typeof result.exportDurationMs === "number" &&
                 ` · exported in ${formatExportDuration(result.exportDurationMs)}`}
@@ -88,32 +91,29 @@ export default function DownloadResult({ result, onReset, soundOnCompletion, onT
         <button
           type="button"
           onClick={onToggleSound}
-          aria-label={soundOnCompletion ? "Mute completion sound" : "Unmute completion sound"}
+          aria-label={tr(soundOnCompletion ? "Mute completion sound" : "Unmute completion sound")}
           aria-pressed={soundOnCompletion}
           className="btn btn-ghost btn-icon btn-sm"
-          title={soundOnCompletion ? "Completion sound on" : "Completion sound off"}
+          title={tr(soundOnCompletion ? "Completion sound on" : "Completion sound off")}
         >
           {soundOnCompletion ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
         </button>
       </div>
 
       {soundError && (
-        <p className="hint">The completion sound couldn&apos;t play on this device.</p>
+        <p className="hint">{tr("The completion sound couldn't play on this device.")}</p>
       )}
 
       {audioOnly && (
         // eslint-disable-next-line jsx-a11y/media-has-caption -- the exported sound itself; there is nothing to caption
-        <audio controls src={result.blobUrl} className="w-full" aria-label="Play the exported sound" />
+        <audio controls src={result.blobUrl} className="w-full" aria-label={tr("Play the exported sound")} />
       )}
 
       <div className="space-y-1">
         <div className="flex items-center justify-between text-xs">
-          <label htmlFor="filename-input" className="label">
-            File name
-          </label>
+          <label htmlFor="filename-input" className="label">{tr("File name")}</label>
           <span className={cn("tabular", name.length >= 100 ? "text-[var(--error)] font-medium" : "text-[var(--muted)]")}>
-            {100 - name.length} characters left
-          </span>
+            {100 - name.length}{tr(" characters left")}</span>
         </div>
         <div className="flex items-stretch gap-2">
           <input
@@ -125,7 +125,7 @@ export default function DownloadResult({ result, onReset, soundOnCompletion, onT
             aria-invalid={!isValid && name.length > 0}
             aria-describedby={!isValid && name.length > 0 ? "filename-error" : undefined}
             className="field flex-1"
-            placeholder="Enter a file name"
+            placeholder={tr("Enter a file name")}
           />
           <span className="flex items-center rounded-control border border-[var(--border)] bg-[var(--surface-2)] px-3 text-sm text-[var(--muted)]">
             .{result.format}
@@ -133,9 +133,7 @@ export default function DownloadResult({ result, onReset, soundOnCompletion, onT
         </div>
         {!isValid && name.length > 0 && (
           <p id="filename-error" className="flex items-center gap-1.5 text-xs text-[var(--error)]">
-            <AlertCircle size={12} aria-hidden="true" />
-            Remove these characters: \ / : * ? &quot; &lt; &gt; |
-          </p>
+            <AlertCircle size={12} aria-hidden="true" />{tr("Remove these characters: \\ / : * ? \" < > |")}</p>
         )}
       </div>
 
@@ -149,8 +147,7 @@ export default function DownloadResult({ result, onReset, soundOnCompletion, onT
             if (!isValid) e.preventDefault();
           }}
         >
-          <Download size={16} aria-hidden="true" />
-          Download {result.format.toUpperCase()}
+          <Download size={16} aria-hidden="true" />{tr("Download ")}{result.format.toUpperCase()}
         </a>
         <NativeShareButton
           file={result.blob}
@@ -162,35 +159,27 @@ export default function DownloadResult({ result, onReset, soundOnCompletion, onT
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-secondary btn-lg"
-          title={audioOnly ? "Open the exported sound in a new tab" : "Open the exported video in a new tab"}
-        >
-          Preview
-        </a>
+          title={tr(audioOnly ? "Open the exported sound in a new tab" : "Open the exported video in a new tab")}
+        >{tr("Preview")}</a>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
         <button type="button" onClick={handleKeepEditing} className="btn btn-ghost btn-sm">
-          <ArrowUp size={13} aria-hidden="true" />
-          Keep editing
-        </button>
+          <ArrowUp size={13} aria-hidden="true" />{tr("Keep editing")}</button>
         <button
           type="button"
-          title="Clear this video and its settings"
+          title={tr("Clear this video and its settings")}
           onClick={handleReset}
           className="btn btn-ghost btn-sm"
         >
-          <RotateCcw size={13} aria-hidden="true" />
-          Start over with a new video
-        </button>
+          <RotateCcw size={13} aria-hidden="true" />{tr("Start over with a new video")}</button>
         <a
           href={shareHref}
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-ghost btn-sm"
         >
-          <Share2 size={13} aria-hidden="true" />
-          Share Reframe on X
-          <span className="sr-only">(opens in a new tab)</span>
+          <Share2 size={13} aria-hidden="true" />{tr("Share Reframe on X")}<span className="sr-only">{tr("(opens in a new tab)")}</span>
         </a>
       </div>
     </div>

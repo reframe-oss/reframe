@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, GripVertical, Plus, Undo2, X } from "lucide-react";
 import { formatBytes } from "@/lib/ffmpeg";
@@ -41,6 +43,7 @@ function details(clip: JoinClip): string {
  * editor's video.
  */
 export default function JoinClips({ join, engineBusy }: Props) {
+  const { t: tr } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   const [dropping, setDropping] = useState(false);
   const [dragFrom, setDragFrom] = useState<number | null>(null);
@@ -50,11 +53,7 @@ export default function JoinClips({ join, engineBusy }: Props) {
 
   return (
     <div className="space-y-3">
-      <p className="text-xs leading-5 text-[var(--text-secondary)]">
-        Put clips one after another to make a single video. Every clip is fitted to the first clip&apos;s size
-        {first && first.status === "ready" ? ` (${first.width} × ${first.height})` : ""}; clips of another shape get
-        bars rather than being stretched. Then trim, crop and export the joined video as usual.
-      </p>
+      <p className="text-xs leading-5 text-[var(--text-secondary)]">{tr("Put clips one after another to make a single video. Every clip is fitted to the first clip's size")}{tr(first && first.status === "ready" ? ` (${first.width} × ${first.height})` : "")}{tr("; clips of another shape get bars rather than being stretched. Then trim, crop and export the joined video as usual.")}</p>
 
       <div
         onDragOver={(e) => {
@@ -81,7 +80,7 @@ export default function JoinClips({ join, engineBusy }: Props) {
           accept="video/*,.mp4,.mkv,.mov"
           multiple
           className="sr-only"
-          aria-label="Add clips to join"
+          aria-label={tr("Add clips to join")}
           data-testid="join-input"
           onChange={(e) => {
             join.add([...(e.target.files ?? [])]);
@@ -89,14 +88,12 @@ export default function JoinClips({ join, engineBusy }: Props) {
           }}
         />
         <button type="button" className="btn btn-secondary btn-sm w-full" disabled={running} onClick={() => input.current?.click()}>
-          <Plus size={14} aria-hidden="true" />
-          Add clips
-        </button>
-        <p className="mt-2 text-center text-2xs text-[var(--muted)]">or drop them here</p>
+          <Plus size={14} aria-hidden="true" />{tr("Add clips")}</button>
+        <p className="mt-2 text-center text-2xs text-[var(--muted)]">{tr("or drop them here")}</p>
       </div>
 
       {clips.length > 0 && (
-        <ol aria-label="Clips to join, in order" className="divide-y divide-[var(--border)] rounded-control border border-[var(--border)]">
+        <ol aria-label={tr("Clips to join, in order")} className="divide-y divide-[var(--border)] rounded-control border border-[var(--border)]">
           {clips.map((clip, index) => (
             <li
               key={clip.id}
@@ -136,7 +133,7 @@ export default function JoinClips({ join, engineBusy }: Props) {
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm px-1.5"
-                    aria-label={`Move ${clip.file.name} earlier`}
+                    aria-label={tr(`Move ${clip.file.name} earlier`)}
                     disabled={index === 0}
                     onClick={() => join.move(index, index - 1)}
                   >
@@ -145,7 +142,7 @@ export default function JoinClips({ join, engineBusy }: Props) {
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm px-1.5"
-                    aria-label={`Move ${clip.file.name} later`}
+                    aria-label={tr(`Move ${clip.file.name} later`)}
                     disabled={index === last}
                     onClick={() => join.move(index, index + 1)}
                   >
@@ -155,7 +152,7 @@ export default function JoinClips({ join, engineBusy }: Props) {
                     <button
                       type="button"
                       className="btn btn-ghost btn-sm px-1.5"
-                      aria-label={`Remove ${clip.file.name} from the join`}
+                      aria-label={tr(`Remove ${clip.file.name} from the join`)}
                       onClick={() => join.remove(clip.id)}
                     >
                       <X size={14} aria-hidden="true" />
@@ -173,15 +170,14 @@ export default function JoinClips({ join, engineBusy }: Props) {
           <div
             className="progress-track"
             role="progressbar"
-            aria-label="Joining clips"
+            aria-label={tr("Joining clips")}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(join.progress)}
           >
             <div className="progress-fill" style={{ transform: `scaleX(${Math.min(100, join.progress) / 100})` }} />
           </div>
-          <p className="tabular text-xs text-[var(--muted)]" aria-live="polite">
-            Joining… {Math.round(join.progress)}%
+          <p className="tabular text-xs text-[var(--muted)]" aria-live="polite">{tr("Joining… ")}{Math.round(join.progress)}%
           </p>
         </div>
       )}
@@ -194,9 +190,7 @@ export default function JoinClips({ join, engineBusy }: Props) {
 
       <div className="flex flex-wrap items-center gap-2">
         {running ? (
-          <button type="button" className="btn btn-secondary btn-sm" onClick={join.cancel}>
-            Cancel join
-          </button>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={join.cancel}>{tr("Cancel join")}</button>
         ) : (
           clips.length > 1 && (
             <button
@@ -205,19 +199,17 @@ export default function JoinClips({ join, engineBusy }: Props) {
               disabled={!!join.problem || engineBusy}
               onClick={() => void join.start()}
             >
-              {`Join ${clips.length} clips`}
+              {tr(`Join ${clips.length} clips`)}
             </button>
           )
         )}
         {join.canUndo && !running && (
           <button type="button" className="btn btn-ghost btn-sm" onClick={join.undo}>
-            <Undo2 size={14} aria-hidden="true" />
-            Undo join
-          </button>
+            <Undo2 size={14} aria-hidden="true" />{tr("Undo join")}</button>
         )}
       </div>
       {!running && clips.length > 1 && join.problem && <p className="text-xs text-[var(--muted)]">{join.problem}</p>}
-      {!running && engineBusy && clips.length > 1 && <p className="text-xs text-[var(--muted)]">Waiting for the current export to finish.</p>}
+      {!running && engineBusy && clips.length > 1 && <p className="text-xs text-[var(--muted)]">{tr("Waiting for the current export to finish.")}</p>}
     </div>
   );
 }

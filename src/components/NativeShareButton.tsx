@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslation } from "./LanguageProvider";
+
 import React, { useState, useEffect } from 'react';
 
 interface NativeShareButtonProps {
@@ -22,6 +24,7 @@ export function NativeShareButton({
   fileName = 'reframe-video.mp4',
   className = '' 
 }: NativeShareButtonProps) {
+  const { t: tr } = useTranslation();
   const [isSupported, setIsSupported] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
 
@@ -81,7 +84,7 @@ export function NativeShareButton({
       onClick={handleShare}
       disabled={isSharing}
       type="button"
-      aria-label="Share video"
+      aria-label={tr("Share video")}
       className={className || "btn btn-secondary"}
     >
       <svg
@@ -99,7 +102,7 @@ export function NativeShareButton({
           d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
         />
       </svg>
-      {isSharing ? 'Sharing...' : 'Share'}
+      {tr(isSharing ? 'Sharing...' : 'Share')}
     </button>
   );
 }

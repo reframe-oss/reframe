@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { EditRecipe } from "@/lib/types";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { AlertCircle } from "lucide-react";
@@ -23,6 +25,7 @@ interface Props {
 }
 
 export default function TrimControl({ recipe, onChange, duration, file, frames, onSeek }: Props) {
+  const { t: tr } = useTranslation();
   const [invalidStart, setStart] = useState(false);
   const [invalidEnd, setEnd] = useState(false);
   const [startErrorMsg, setStartErrorMsg] = useState("");
@@ -190,7 +193,7 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
       {duration > 0 && (
         <div
           role="toolbar"
-          aria-label="Trim timeline"
+          aria-label={tr("Trim timeline")}
           ref={trackRef}
           className={`relative flex items-center cursor-pointer select-none ${frames?.times.length ? "h-14" : "h-6"}`}
           onClick={(e) => {
@@ -220,7 +223,7 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
                 const frame = frames.frames[i];
                 return frame ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={time} src={frame.url} alt="" draggable={false} className="h-full min-w-0 flex-1 object-cover" />
+                  <img key={time} src={frame.url} alt={tr("")} draggable={false} className="h-full min-w-0 flex-1 object-cover" />
                 ) : (
                   <div key={time} className="h-full min-w-0 flex-1 border-r border-[var(--border)] last:border-r-0 bg-[var(--surface-2)]" />
                 );
@@ -248,7 +251,7 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
           />
           <div
             role="slider"
-            aria-label="Trim start"
+            aria-label={tr("Trim start")}
             aria-valuenow={recipe.trimStart}
             aria-valuemin={0}
             aria-valuemax={duration}
@@ -264,7 +267,7 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
           />
           <div
             role="slider"
-            aria-label="Trim end"
+            aria-label={tr("Trim end")}
             aria-valuenow={recipe.trimEnd ?? duration}
             aria-valuemin={0}
             aria-valuemax={duration}
@@ -285,9 +288,7 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
           <label
             htmlFor="trim-start"
             className="font-heading mb-1.5 block text-2xs font-semibold text-[var(--muted)]"
-          >
-            Start (seconds)
-          </label>
+          >{tr("Start (seconds)")}</label>
 
           <input
             id="trim-start"
@@ -300,11 +301,11 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
             value={startInput}
             spellCheck={false}
             onChange={(e) => handleStart(e.target.value)}
-            aria-label="Trim start time in seconds"
+            aria-label={tr("Trim start time in seconds")}
             aria-invalid={invalidStart}
             aria-describedby={invalidStart ? "trim-start-error" : undefined}
             className={`${inputClass}`}
-            placeholder="0"
+            placeholder={tr("0")}
           />
           {invalidStart && (
             <p
@@ -321,9 +322,7 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
           <label
             htmlFor="trim-end"
             className="font-heading mb-1.5 block text-2xs font-semibold text-[var(--muted)]"
-          >
-            End (seconds)
-          </label>
+          >{tr("End (seconds)")}</label>
 
           <input
             id="trim-end"
@@ -336,11 +335,11 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
             value={recipe.trimEnd ?? ""}
             spellCheck={false}
             onChange={(e) => handleEnd(e.target.value)}
-            aria-label="Trim end time in seconds"
+            aria-label={tr("Trim end time in seconds")}
             aria-invalid={invalidEnd}
             aria-describedby={invalidEnd ? "trim-end-error" : undefined}
             className={`${inputClass}`}
-            placeholder={duration > 0 ? `${duration.toFixed(1)}` : "full length"}
+            placeholder={tr(duration > 0 ? `${duration.toFixed(1)}` : "full length")}
           />
           {invalidEnd && (
             <p
@@ -355,16 +354,13 @@ export default function TrimControl({ recipe, onChange, duration, file, frames, 
       </div>
 
       {duration > 0 && (
-        <p className="tabular hint">
-          Clip: {formatDuration(clipLength)} of{" "}
+        <p className="tabular hint">{tr("Clip: ")}{formatDuration(clipLength)}{tr(" of")}{" "}
           {formatDuration(duration)}
         </p>
       )}
       {recipe.trimEnd !== null &&
         recipe.trimEnd - recipe.trimStart < MIN_CLIP_DURATION && (
-          <p className="text-xs text-[var(--error)]">
-            Clip must be at least 0.1 seconds long.
-          </p>
+          <p className="text-xs text-[var(--error)]">{tr("Clip must be at least 0.1 seconds long.")}</p>
       )}
     </div>
   );

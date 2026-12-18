@@ -26,6 +26,7 @@
 
 ## Features
 
+- Switch between English and Simplified Chinese; your language choice is remembered in this browser.
 - Resize for Reels, TikTok, Shorts, Instagram, YouTube and more, or any custom size; fit or fill
 - Trim, rotate, change speed (0.25× to 4×), mute or adjust audio, add background music
 - Text and image overlays; brightness, contrast, saturation and sharpness

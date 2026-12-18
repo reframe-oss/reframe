@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useState } from "react";
 import { EditRecipe } from "@/lib/types";
 import { SPEED_STEPS } from "@/lib/constants";
@@ -12,6 +14,7 @@ interface Props {
 }
 
 export default function AudioSpeedControl({ recipe, onChange }: Props) {
+  const { t: tr } = useTranslation();
   // --- STATE FOR SMOOTH SLIDER DRAGGING ---
   const parentSpeedIndex = SPEED_STEPS.indexOf(recipe.speed as (typeof SPEED_STEPS)[number]);
   const safeParentIndex = parentSpeedIndex === -1 ? 3 : parentSpeedIndex;
@@ -45,7 +48,7 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
       <div className="flex h-8 justify-end">
         <button
           type="button"
-          aria-label="Reset audio settings to default"
+          aria-label={tr("Reset audio settings to default")}
           onClick={() => onChange({ speed: 1, keepAudio: true })}
           className={cn(
             "btn btn-ghost btn-sm transition-opacity duration-fast",
@@ -53,15 +56,13 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
           )}
           tabIndex={isModified ? undefined : -1}
           aria-hidden={!isModified}
-        >
-          Reset audio and speed
-        </button>
+        >{tr("Reset audio and speed")}</button>
       </div>
 
       <button
         type="button"
         onClick={() => onChange({ keepAudio: !recipe.keepAudio })}
-        aria-label={recipe.keepAudio ? "Mute video audio (M)" : "Unmute video audio (M)"}
+        aria-label={tr(recipe.keepAudio ? "Mute video audio (M)" : "Unmute video audio (M)")}
         aria-pressed={recipe.keepAudio}
         className="choice flex w-full items-center gap-3 px-3 py-2.5 text-left"
       >
@@ -71,10 +72,10 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
           <VolumeX size={16} aria-hidden="true" />
         )}
         <span className="sr-only">
-          {recipe.keepAudio ? "Turn audio off" : "Turn audio on"}
+          {tr(recipe.keepAudio ? "Turn audio off" : "Turn audio on")}
         </span>
         <span className="flex-1 text-left text-sm font-medium">
-          {recipe.keepAudio ? "Audio on" : "Muted"}
+          {tr(recipe.keepAudio ? "Audio on" : "Muted")}
         </span>
         <kbd
           aria-hidden="true"
@@ -91,15 +92,14 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
             htmlFor="speed-control"
             className="label flex items-center gap-1.5"
           >
-            <Gauge size={13} aria-hidden="true" /> Speed
-          </label>
+            <Gauge size={13} aria-hidden="true" />{tr(" Speed")}</label>
 
           <div className="text-right">
             <span className="tabular block text-sm font-medium text-[var(--text)]">
               {currentSpeed}x
             </span>
             <span id="speed-description" className="hint">
-              {getSpeedDescription(currentSpeed)}
+              {tr(getSpeedDescription(currentSpeed))}
             </span>
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
           }}
           aria-labelledby="speed-label"
           aria-describedby="speed-description"
-          aria-valuetext={`${currentSpeed}x speed, ${getSpeedDescription(currentSpeed)}`}
+          aria-valuetext={tr(`${currentSpeed}x speed, ${getSpeedDescription(currentSpeed)}`)}
           className="h-8 w-full cursor-pointer"
         />
         <div className="mt-2 flex gap-1.5">
@@ -132,7 +132,7 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
       key={speed}
       type="button"
       onClick={() => onChange({ speed })}
-      aria-label={`Set speed to ${speed}x`}
+      aria-label={tr(`Set speed to ${speed}x`)}
       aria-pressed={recipe.speed === speed}
       className="choice tabular min-h-[32px] flex-1 text-xs font-medium"
     >
@@ -158,8 +158,7 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
             htmlFor="volume-control"
             className="label flex items-center gap-1.5"
           >
-            <Volume2 size={13} aria-hidden="true" /> Video sound volume
-          </label>
+            <Volume2 size={13} aria-hidden="true" />{tr(" Video sound volume")}</label>
 
           <span className="tabular block text-sm font-medium text-[var(--text)]">
             {recipe.volume}%
@@ -183,9 +182,9 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
           type="button"
           onClick={() => onChange({ normalizeAudio: !recipe.normalizeAudio })}
           aria-label={
-            recipe.normalizeAudio
+            tr(recipe.normalizeAudio
             ? "Turn off audio normalization"
-            : "Turn on audio normalization"
+            : "Turn on audio normalization")
           }
           aria-pressed={recipe.normalizeAudio}
           aria-describedby="normalize-audio-description"
@@ -193,11 +192,9 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
         >
           <Gauge size={16} aria-hidden="true" />
           <div className="flex-1 text-left">
-            <span className="block text-sm font-medium">
-              Normalize loudness
-            </span>
+            <span className="block text-sm font-medium">{tr("Normalize loudness")}</span>
             <span id="normalize-audio-description" className="text-2xs text-[var(--muted)]">
-              {recipe.normalizeAudio ? "–14 LUFS (streaming standard)" : "Off"}
+              {tr(recipe.normalizeAudio ? "–14 LUFS (streaming standard)" : "Off")}
             </span>
           </div>
         </button>
@@ -206,9 +203,7 @@ export default function AudioSpeedControl({ recipe, onChange }: Props) {
       {recipe.keepAudio && (recipe.trimStart !== 0 || recipe.trimEnd !== null) && (
         <div role="note" className="callout callout-info text-xs">
           <AlertTriangle size={12} aria-hidden="true" className="shrink-0 mt-0.5" />
-          <p>
-            Note: If audio doesn&apos;t start within the selected range, the output will be silent.
-          </p>
+          <p>{tr("Note: If audio doesn't start within the selected range, the output will be silent.")}</p>
         </div>
       )}
     </div>

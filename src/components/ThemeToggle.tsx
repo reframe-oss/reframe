@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useEffect, useState } from "react";
 import { Contrast, Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
@@ -19,6 +21,7 @@ function useMounted() {
 const iconButton = "btn btn-secondary btn-icon btn-sm";
 
 export function ThemeToggle() {
+  const { t: tr } = useTranslation();
   const { theme, toggleTheme } = useTheme();
   const mounted = useMounted();
 
@@ -29,7 +32,7 @@ export function ThemeToggle() {
       <button
         type="button"
         tabIndex={-1}
-        aria-label="Toggle theme"
+        aria-label={tr("Toggle theme")}
         className={iconButton}
       />
     );
@@ -42,8 +45,8 @@ export function ThemeToggle() {
       type="button"
       suppressHydrationWarning={true}
       onClick={toggleTheme}
-      aria-label={label}
-      title={label}
+      aria-label={tr(label)}
+      title={tr(label)}
       className={iconButton}
     >
       {isDark ? <Moon size={14} aria-hidden="true" /> : <Sun size={14} aria-hidden="true" />}
@@ -53,12 +56,13 @@ export function ThemeToggle() {
 
 /** Toggles the high-contrast palette (defaults to the OS `prefers-contrast` setting). */
 export function ContrastToggle() {
+  const { t: tr } = useTranslation();
   const { contrast, toggleContrast } = useTheme();
   const mounted = useMounted();
   const isMore = contrast === "more";
 
   if (!mounted) {
-    return <button type="button" tabIndex={-1} aria-label="Toggle high contrast" className={iconButton} />;
+    return <button type="button" tabIndex={-1} aria-label={tr("Toggle high contrast")} className={iconButton} />;
   }
 
   return (
@@ -66,8 +70,8 @@ export function ContrastToggle() {
       type="button"
       onClick={toggleContrast}
       aria-pressed={isMore}
-      aria-label="High contrast"
-      title={isMore ? "Turn off high contrast" : "Turn on high contrast"}
+      aria-label={tr("High contrast")}
+      title={tr(isMore ? "Turn off high contrast" : "Turn on high contrast")}
       className={iconButton}
     >
       <Contrast size={14} aria-hidden="true" />

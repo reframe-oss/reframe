@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import FocusTrap from "focus-trap-react";
 import { useEffect, useRef, useCallback, useState } from "react";
 import { ExportStatus } from "@/lib/types";
@@ -47,6 +49,7 @@ function formatElapsed(ms: number): string {
 }
 
 export default function ExportOverlay({ status, progress, exportStartedAt, onCancel, summary, notice }: Props) {
+  const { t: tr } = useTranslation();
   const visible = status === "loading-engine" || status === "exporting";
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const focusAnchorRef = useRef<HTMLDivElement | null>(null);
@@ -132,19 +135,18 @@ export default function ExportOverlay({ status, progress, exportStartedAt, onCan
 
           {/* Two real stages, so they're numbered: (1) engine, (2) encode. */}
           <p className="marker" aria-hidden="true">
-            ({isLoading ? "1" : "2"} of 2)
-          </p>
+            ({tr(isLoading ? "1" : "2")}{tr(" of 2)")}</p>
           <h2 id="export-overlay-title" className="serif mt-2 text-3xl leading-tight">
-            {isLoading ? "Starting the video engine" : "Exporting"}
+            {tr(isLoading ? "Starting the video engine" : "Exporting")}
           </h2>
           <p id="export-overlay-desc" className="mt-2 text-sm leading-6 text-[var(--muted)]">
-            {isLoading
+            {tr(isLoading
               ? "Downloading FFmpeg (about 30 MB) the first time. After that it loads from your browser cache."
-              : "Your video is processed on this device. Keep this tab open until it finishes."}
+              : "Your video is processed on this device. Keep this tab open until it finishes.")}
           </p>
           {notice && (
             <p role="status" className="mt-3 text-sm leading-6 text-[var(--text)]">
-              {notice}
+              {tr(notice)}
             </p>
           )}
 
@@ -154,7 +156,7 @@ export default function ExportOverlay({ status, progress, exportStartedAt, onCan
               // an honest indeterminate state rather than a fake percentage.
               <>
                 <div className="progress-track progress-indeterminate" aria-hidden="true" />
-                <p className="mt-3 text-sm text-[var(--text-secondary)]">Loading engine…</p>
+                <p className="mt-3 text-sm text-[var(--text-secondary)]">{tr("Loading engine…")}</p>
               </>
             ) : (
               <>
@@ -162,7 +164,7 @@ export default function ExportOverlay({ status, progress, exportStartedAt, onCan
                 <p aria-hidden="true" className="flex items-baseline gap-1.5 text-[var(--text)]">
                   <span className="display text-6xl [font-variant-numeric:lining-nums_tabular-nums]">{clamped}</span>
                   <span className="marker text-3xl text-[var(--text-secondary)]">%</span>
-                  <span className="tabular ml-auto text-right text-xs text-[var(--muted)]">{timeText}</span>
+                  <span className="tabular ml-auto text-right text-xs text-[var(--muted)]">{tr(timeText)}</span>
                 </p>
                 <div
                   className="progress-track mt-4"
@@ -170,8 +172,8 @@ export default function ExportOverlay({ status, progress, exportStartedAt, onCan
                   aria-valuenow={clamped}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-valuetext={`${clamped}%, ${timeText}`}
-                  aria-label="Export progress"
+                  aria-valuetext={tr(`${clamped}%, ${timeText}`)}
+                  aria-label={tr("Export progress")}
                 >
                   <div className="progress-fill" style={{ transform: `scaleX(${clamped / 100})` }} />
                 </div>
@@ -180,34 +182,31 @@ export default function ExportOverlay({ status, progress, exportStartedAt, onCan
             {/* Announces the stage only. Percentages are announced in 10% steps
                 by the editor's live region, not on every update. */}
             <span className="sr-only" role="status">
-              {isLoading ? "Loading video engine" : "Exporting video"}
+              {tr(isLoading ? "Loading video engine" : "Exporting video")}
             </span>
           </div>
 
           {summary && (
             <dl className="mt-6 grid grid-cols-3 divide-x divide-[var(--border)] border-y border-[var(--border)] py-3 text-xs">
               <div className="pr-3">
-                <dt className="text-[var(--muted)]">Format</dt>
+                <dt className="text-[var(--muted)]">{tr("Format")}</dt>
                 <dd className="mt-0.5 font-medium">{summary.format}</dd>
               </div>
               <div className="px-3">
-                <dt className="text-[var(--muted)]">Size</dt>
-                <dd className="tabular mt-0.5 font-medium">{summary.resolution}</dd>
+                <dt className="text-[var(--muted)]">{tr("Size")}</dt>
+                <dd className="tabular mt-0.5 font-medium">{tr(summary.resolution)}</dd>
               </div>
               <div className="pl-3">
-                <dt className="text-[var(--muted)]">Quality</dt>
-                <dd className="mt-0.5 font-medium">{summary.quality}</dd>
+                <dt className="text-[var(--muted)]">{tr("Quality")}</dt>
+                <dd className="mt-0.5 font-medium">{tr(summary.quality)}</dd>
               </div>
             </dl>
           )}
 
           <div className="mt-6 flex items-center justify-between gap-3">
             <span className="text-xs text-[var(--muted)]">
-              <kbd className="kbd">Esc</kbd> to cancel
-            </span>
-            <button type="button" onClick={() => onCancel?.()} className="btn btn-secondary">
-              Cancel export
-            </button>
+              <kbd className="kbd">{tr("Esc")}</kbd>{tr(" to cancel")}</span>
+            <button type="button" onClick={() => onCancel?.()} className="btn btn-secondary">{tr("Cancel export")}</button>
           </div>
 
           {!isLoading && <TipCarousel />}

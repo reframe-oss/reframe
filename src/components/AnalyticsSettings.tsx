@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useEffect, useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -11,6 +13,7 @@ import {
 
 /** The "Anonymous analytics" switch. Saved in this browser only. */
 export default function AnalyticsSettings() {
+  const { t: tr } = useTranslation();
   const labelId = useId();
   const descriptionId = useId();
   // Unknown until mounted: the page is prerendered without a browser.
@@ -45,13 +48,11 @@ export default function AnalyticsSettings() {
     <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p id={labelId} className="font-semibold text-[var(--text)]">
-            Anonymous analytics
-          </p>
+          <p id={labelId} className="font-semibold text-[var(--text)]">{tr("Anonymous analytics")}</p>
           <p id={descriptionId} className="mt-1 text-sm text-[var(--muted)]">
-            {declined
+            {tr(declined
               ? "Off, because your browser sends Do Not Track or Global Privacy Control. Reframe respects that."
-              : "Export success or failure, load times and errors, with no file names, captions or video content. Saved in this browser."}
+              : "Export success or failure, load times and errors, with no file names, captions or video content. Saved in this browser.")}
           </p>
         </div>
         <button

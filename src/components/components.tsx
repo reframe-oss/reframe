@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslation } from "./LanguageProvider";
 import { type ReactNode } from "react";
 
 interface CardProps {
@@ -11,6 +14,7 @@ interface CardProps {
  * Reusable Card component.
  */
 export function Card({ title, description, children, className = "" }: CardProps) {
+  const { t: tr } = useTranslation();
   return (
     <div
       className={`
@@ -19,11 +23,11 @@ export function Card({ title, description, children, className = "" }: CardProps
       `}
     >
       <h2 className="text-xl font-semibold text-[var(--text)]">
-        {title}
+        {tr(title)}
       </h2>
       {description && (
         <p className="mt-1 text-sm text-[var(--muted)]">
-          {description}
+          {tr(description)}
         </p>
       )}
       {children && <div className="mt-4">{children}</div>}
@@ -107,6 +111,7 @@ interface BadgeProps {
 }
 
 export function Badge({ label, variant = "default" }: BadgeProps) {
+  const { t: tr } = useTranslation();
   const variants = {
     default: "bg-[var(--accent-muted)] text-[var(--text)]",
     success: "bg-[var(--accent-muted)] text-[var(--text)]",
@@ -116,7 +121,7 @@ export function Badge({ label, variant = "default" }: BadgeProps) {
 
   return (
     <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${variants[variant]}`}>
-      {label}
+      {tr(label)}
     </span>
   );
 }

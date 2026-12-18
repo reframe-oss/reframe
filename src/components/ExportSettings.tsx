@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { EditRecipe } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import {
@@ -24,6 +26,7 @@ export default function ExportSettings({
   duration,
   onChange,
 }: Props) {
+  const { t: tr } = useTranslation();
   const label =
     recipe.quality <= 21
       ? "High"
@@ -48,22 +51,18 @@ export default function ExportSettings({
           <label
             htmlFor="quality-control"
             className="label flex items-center gap-1.5"
-          >
-                        Quality
-
-            <span
+          >{tr("Quality")}<span
               className="cursor-help"
-              title="CRF (Constant Rate Factor): lower = higher quality, larger file. 18 = best quality, 30 = smallest file."
+              title={tr("CRF (Constant Rate Factor): lower = higher quality, larger file. 18 = best quality, 30 = smallest file.")}
             >
               <InfoIcon size={13} aria-hidden="true" />
             </span>
           </label>
 
           <span className="text-sm font-medium text-[var(--text)]">
-            {label}
+            {tr(label)}
 
-            <span className="tabular ml-1.5 text-xs font-normal text-[var(--muted)]">
-              CRF {recipe.quality}
+            <span className="tabular ml-1.5 text-xs font-normal text-[var(--muted)]">{tr("CRF ")}{recipe.quality}
             </span>
           </span>
         </div>
@@ -83,8 +82,8 @@ export default function ExportSettings({
             })
           }
           aria-describedby="quality-description"
-          aria-label="Video export quality (CRF)"
-          aria-valuetext={`${label} quality, CRF value ${recipe.quality}`}
+          aria-label={tr("Video export quality (CRF)")}
+          aria-valuetext={tr(`${label} quality, CRF value ${recipe.quality}`)}
           className="w-full cursor-pointer"
         />
 
@@ -93,32 +92,23 @@ export default function ExportSettings({
           className="mt-1 space-y-3"
         >
           <div className="flex justify-between">
-            <span className="hint">
-              Smallest file
-            </span>
+            <span className="hint">{tr("Smallest file")}</span>
 
-            <span className="hint">
-              Best quality
-            </span>
+            <span className="hint">{tr("Best quality")}</span>
           </div>
 
-          <p className="text-xs text-[var(--muted)]">
-            Estimated size:{" "}
+          <p className="text-xs text-[var(--muted)]">{tr("Estimated size:")}{" "}
             <span className="font-semibold text-[var(--text)]">
               {estimatedSize}
             </span>
           </p>
 
           {isGif && (
-            <p className="text-xs text-[var(--warning)] font-medium">
-              GIF files can be very large. Keep clips under 10 s for best results.
-            </p>
+            <p className="text-xs text-[var(--warning)] font-medium">{tr("GIF files can be very large. Keep clips under 10 s for best results.")}</p>
           )}
 
           {(recipe.format === "mp3" || recipe.format === "wav") && (
-            <p className="text-xs text-[var(--muted)]">
-              Quality applies to video. MP3 is saved at 192 kb/s; WAV is uncompressed.
-            </p>
+            <p className="text-xs text-[var(--muted)]">{tr("Quality applies to video. MP3 is saved at 192 kb/s; WAV is uncompressed.")}</p>
           )}
         </div>
 
@@ -127,9 +117,7 @@ export default function ExportSettings({
           <label
             htmlFor="sound-on-completion"
             className="label"
-          >
-            Sound on completion
-          </label>
+          >{tr("Sound on completion")}</label>
 
           <input
             id="sound-on-completion"
@@ -138,7 +126,7 @@ export default function ExportSettings({
             onChange={(e) =>
               onChange({ soundOnCompletion: e.target.checked })
             }
-            aria-label="Play sound when export completes"
+            aria-label={tr("Play sound when export completes")}
             className="h-4 w-4 cursor-pointer"
           />
         </div>
@@ -150,9 +138,7 @@ export default function ExportSettings({
           <label
             htmlFor="stabilization-toggle"
             className="label flex items-center gap-1.5"
-          >
-                        Stabilization
-          </label>
+          >{tr("Stabilization")}</label>
 
           <span className="flex">
             <input
@@ -164,15 +150,13 @@ export default function ExportSettings({
                   stabilization: e.target.checked,
                 })
               }
-              aria-label="Enable video stabilization"
+              aria-label={tr("Enable video stabilization")}
               className="h-4 w-4 cursor-pointer"
             />
           </span>
         </div>
 
-        <p className="hint mb-1">
-          Reduce camera shake
-        </p>
+        <p className="hint mb-1">{tr("Reduce camera shake")}</p>
 
         <div className="flex justify-end">
           <span
@@ -182,9 +166,7 @@ export default function ExportSettings({
                 ? "text-[var(--warning)] font-medium"
                 : "text-[var(--muted)]"
             )}
-          >
-            Note: significantly increases processing time.
-          </span>
+          >{tr("Note: significantly increases processing time.")}</span>
         </div>
       </div>
       <div>
@@ -192,12 +174,9 @@ export default function ExportSettings({
           <label
             htmlFor="denoise-toggle"
             className="label flex items-center gap-1.5"
-          >
-                        Reduce noise
-
-            <span
+          >{tr("Reduce noise")}<span
               className="cursor-help"
-              title="Reduces video noise. May slow down export slightly."
+              title={tr("Reduces video noise. May slow down export slightly.")}
             >
               <InfoIcon size={13} aria-hidden="true" />
             </span>
@@ -213,16 +192,14 @@ export default function ExportSettings({
                   denoise: e.target.checked,
                 })
               }
-              aria-label="Enable noise reduction"
+              aria-label={tr("Enable noise reduction")}
               aria-checked={recipe.denoise}
               className="h-4 w-4 cursor-pointer"
             />
           </span>
         </div>
 
-        <p className="hint mb-1">
-          Reduce low-light video grain
-        </p>
+        <p className="hint mb-1">{tr("Reduce low-light video grain")}</p>
 
         <div className="flex justify-end">
           <span
@@ -232,9 +209,7 @@ export default function ExportSettings({
                 ? "text-[var(--warning)] font-medium"
                 : "text-[var(--muted)]"
             )}
-          >
-            May slightly increase export time.
-          </span>
+          >{tr("May slightly increase export time.")}</span>
         </div>
       </div>
     </>

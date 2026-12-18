@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslation } from "./LanguageProvider";
 import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
 import { OverlayPosition } from "@/lib/types";
@@ -31,6 +34,7 @@ export default function ImageOverlayPanel({
   overlayOpacity,
   setOverlayOpacity,
 }: ImageOverlayPanelProps) {
+  const { t: tr } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [thumbUrl, setThumbUrl] = useState<string>("");
 
@@ -84,7 +88,7 @@ export default function ImageOverlayPanel({
           ) : (
             <>
               <Upload size={14} className="opacity-80" />
-              <span className="text-2xs mt-0.5 font-medium">Upload</span>
+              <span className="text-2xs mt-0.5 font-medium">{tr("Upload")}</span>
             </>
           )}
           <input
@@ -95,7 +99,7 @@ export default function ImageOverlayPanel({
             onChange={handleUpload}
             className="hidden"
             disabled={!!overlayFile}
-            aria-label="Upload overlay image"
+            aria-label={tr("Upload overlay image")}
           />
         </label>
 
@@ -111,24 +115,21 @@ export default function ImageOverlayPanel({
                     {overlayFile.name}
                   </p>
                   <p className="text-2xs text-[var(--muted)] mt-0.5">
-                    {(overlayFile.size / 1024).toFixed(0)} KB
-                  </p>
+                    {(overlayFile.size / 1024).toFixed(0)}{tr(" KB")}</p>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setOverlayFile(null)}
-                aria-label="Remove overlay image"
+                aria-label={tr("Remove overlay image")}
                 className="w-6 h-6 rounded flex items-center justify-center bg-[var(--error-bg)] hover:bg-[var(--error-hover)] text-[var(--error)] border border-[var(--error-border)] transition shrink-0"
               >
                 <Trash2 size={11} aria-hidden="true" />
               </button>
             </>
           ) : (
-            <span className="text-2xs text-[var(--muted)] italic">
-              No asset selected
-            </span>
+            <span className="text-2xs text-[var(--muted)] italic">{tr("No asset selected")}</span>
           )}
         </div>
       </div>
@@ -138,7 +139,7 @@ export default function ImageOverlayPanel({
         <div className="space-y-1.5 pt-1 animate-fade-in">
           {/* Position Selector Row */}
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[var(--muted)] w-8">Pos:</span>
+            <span className="text-[var(--muted)] w-8">{tr("Pos:")}</span>
             <div className="grid grid-cols-4 gap-1 flex-1">
               {POSITIONS.map(({ value, icon, label }) => (
                 <button
@@ -154,7 +155,7 @@ export default function ImageOverlayPanel({
                   <span className={overlayPosition === value ? "text-[var(--selected)]" : "text-[var(--muted)]"}>
                     {icon}
                   </span>
-                  <span>{label}</span>
+                  <span>{tr(label)}</span>
                 </button>
               ))}
             </div>
@@ -162,7 +163,7 @@ export default function ImageOverlayPanel({
 
           {/* Size Preset Row */}
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[var(--muted)] w-8">Size:</span>
+            <span className="text-[var(--muted)] w-8">{tr("Size:")}</span>
             <div className="grid grid-cols-3 gap-1 flex-1">
               <button
                 type="button"
@@ -172,9 +173,7 @@ export default function ImageOverlayPanel({
                     ? "border-[var(--selected)] text-[var(--text)] bg-[var(--selected-bg)]"
                     : "border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
-              >
-                Small
-              </button>
+              >{tr("Small")}</button>
               <button
                 type="button"
                 onClick={() => setOverlaySize(250)}
@@ -183,9 +182,7 @@ export default function ImageOverlayPanel({
                     ? "border-[var(--selected)] text-[var(--text)] bg-[var(--selected-bg)]"
                     : "border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
-              >
-                Medium
-              </button>
+              >{tr("Medium")}</button>
               <button
                 type="button"
                 onClick={() => setOverlaySize(450)}
@@ -194,15 +191,13 @@ export default function ImageOverlayPanel({
                     ? "border-[var(--selected)] text-[var(--text)] bg-[var(--selected-bg)]"
                     : "border-[var(--border)] text-[var(--muted)] hover:bg-[var(--surface-2)]"
                 }`}
-              >
-                Large
-              </button>
+              >{tr("Large")}</button>
             </div>
           </div>
 
           {/* Opacity Preset Row */}
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[var(--muted)] w-8">Opa:</span>
+            <span className="text-[var(--muted)] w-8">{tr("Opa:")}</span>
             <div className="grid grid-cols-3 gap-1 flex-1">
               <button
                 type="button"

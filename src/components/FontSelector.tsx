@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useCallback, useRef } from "react";
 import { Upload, X } from "lucide-react";
 import { BUILT_IN_FONTS } from "@/utils/fontLoader";
@@ -43,6 +45,7 @@ export default function FontSelector({
   onRemoveFont,
   errors = [],
 }: FontSelectorProps) {
+  const { t: tr } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const builtInFontNames = BUILT_IN_FONTS.map(({ name }) => name);
@@ -76,9 +79,7 @@ export default function FontSelector({
   return (
     <div className="space-y-2">
       {/* Font Selector Label */}
-      <label htmlFor="font-select" className="text-xs text-[var(--muted)] font-medium block">
-        Font
-      </label>
+      <label htmlFor="font-select" className="text-xs text-[var(--muted)] font-medium block">{tr("Font")}</label>
 
       {/* Font Selector Dropdown */}
       <div className="flex gap-1">
@@ -94,7 +95,7 @@ export default function FontSelector({
             </option>
           ))}
           {customFonts.length > 0 && (
-            <optgroup label="Custom Fonts">
+            <optgroup label={tr("Custom Fonts")}>
               {customFonts.map(({ name }) => (
                 <option key={name} value={name}>
                   {name}
@@ -109,8 +110,8 @@ export default function FontSelector({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           className="px-2 py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--border)] transition-colors"
-          aria-label="Upload custom font"
-          title="Upload TTF, OTF, WOFF, or WOFF2 font file"
+          aria-label={tr("Upload custom font")}
+          title={tr("Upload TTF, OTF, WOFF, or WOFF2 font file")}
         >
           <Upload size={14} />
         </button>
@@ -123,14 +124,14 @@ export default function FontSelector({
           accept=".ttf,.otf,.woff,.woff2"
           onChange={handleFileSelect}
           style={{ display: "none" }}
-          aria-label="Font file upload"
+          aria-label={tr("Font file upload")}
         />
       </div>
 
       {/* Custom Fonts List with Remove Option */}
       {customFonts.length > 0 && (
         <div className="space-y-1 pt-2 border-t border-[var(--border)]">
-          <p className="text-xs text-[var(--muted)] font-medium">Custom Fonts</p>
+          <p className="text-xs text-[var(--muted)] font-medium">{tr("Custom Fonts")}</p>
           <div className="space-y-1">
             {customFonts.map(({ name }) => (
               <div
@@ -147,7 +148,7 @@ export default function FontSelector({
                   type="button"
                   onClick={() => onRemoveFont(name)}
                   className="p-1 rounded text-[var(--error)] hover:bg-[var(--error-bg)] transition-colors"
-                  aria-label={`Remove ${name} font`}
+                  aria-label={tr(`Remove ${name} font`)}
                 >
                   <X size={12} />
                 </button>
@@ -165,16 +166,14 @@ export default function FontSelector({
               key={idx}
               className="text-xs text-[var(--error)] bg-[var(--error-bg)] px-2 py-1 rounded"
             >
-              {error}
+              {tr(error)}
             </p>
           ))}
         </div>
       )}
 
       {/* Font Format Info */}
-      <p className="text-xs text-[var(--muted)] italic">
-        Supported formats: TTF, OTF, WOFF, WOFF2 (max 5MB)
-      </p>
+      <p className="text-xs text-[var(--muted)] italic">{tr("Supported formats: TTF, OTF, WOFF, WOFF2 (max 5MB)")}</p>
     </div>
   );
 }
