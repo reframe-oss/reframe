@@ -54,6 +54,8 @@ bun install
 bun run dev
 ```
 
+On Windows, double-click `run.bat`. It reuses compatible Node.js and Bun installations or downloads missing runtimes into `.runtime` without administrator access. The first run needs an internet connection to download runtimes and install dependencies with `bun.lock`. Keep the console open while using the editor; press Ctrl+C to stop it.
+
 Then open http://localhost:3000. Deploying your own copy: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Something not working? See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 ## Privacy

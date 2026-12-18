@@ -16,7 +16,7 @@ export default defineConfig([
   // doesn't, so this has to be explicit or it lints into bundled/minified
   // output (storybook-static, out, .next) as if it were source.
   {
-    ignores: [".next/**", "out/**", "storybook-static/**", "coverage/**"],
+    ignores: [".next/**", ".runtime/**", "out/**", "storybook-static/**", "coverage/**"],
   },
   {
     extends: [...nextCoreWebVitals],
