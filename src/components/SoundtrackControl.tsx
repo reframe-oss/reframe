@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useRef, useState } from "react";
 import { Music, X } from "lucide-react";
 import { formatBytes } from "@/lib/ffmpeg";
@@ -47,6 +49,7 @@ export default function SoundtrackControl({
   onLoopChange,
   muted,
 }: Props) {
+  const { t: tr } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -68,8 +71,7 @@ export default function SoundtrackControl({
   return (
     <div className="space-y-3 border-t border-[var(--border)] pt-4">
       <div className="label flex items-center gap-1.5">
-        <Music size={13} aria-hidden="true" /> Soundtrack
-      </div>
+        <Music size={13} aria-hidden="true" />{tr(" Soundtrack")}</div>
       <input
         ref={input}
         type="file"
@@ -85,9 +87,7 @@ export default function SoundtrackControl({
       />
 
       {!file ? (
-        <button type="button" className="btn btn-secondary btn-sm w-full" onClick={() => input.current?.click()}>
-          Add a track
-        </button>
+        <button type="button" className="btn btn-secondary btn-sm w-full" onClick={() => input.current?.click()}>{tr("Add a track")}</button>
       ) : (
         <>
           <div className="flex items-center gap-2 rounded-control border border-[var(--border)] px-3 py-2">
@@ -100,7 +100,7 @@ export default function SoundtrackControl({
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              aria-label="Remove track"
+              aria-label={tr("Remove track")}
               onClick={() => {
                 onFileChange(null);
                 trackFeature("soundtrack", "remove");
@@ -110,7 +110,7 @@ export default function SoundtrackControl({
             </button>
           </div>
 
-          <div role="radiogroup" aria-label="How the track is used" className="grid grid-cols-2 gap-1.5">
+          <div role="radiogroup" aria-label={tr("How the track is used")} className="grid grid-cols-2 gap-1.5">
             {[
               { value: true, label: "Replace the video's sound" },
               { value: false, label: "Mix with it" },
@@ -126,16 +126,14 @@ export default function SoundtrackControl({
                 }}
                 className="choice min-h-[36px] px-2 text-xs font-medium"
               >
-                {option.label}
+                {tr(option.label)}
               </button>
             ))}
           </div>
 
           <div>
             <div className="mb-1 flex items-center justify-between">
-              <label htmlFor="track-volume" className="label">
-                Track volume
-              </label>
+              <label htmlFor="track-volume" className="label">{tr("Track volume")}</label>
               <span className="tabular text-sm font-medium">{trackVolume}%</span>
             </div>
             <input
@@ -153,9 +151,7 @@ export default function SoundtrackControl({
           {!replace && (
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label htmlFor="video-sound-in-mix" className="label">
-                  Video sound in the mix
-                </label>
+                <label htmlFor="video-sound-in-mix" className="label">{tr("Video sound in the mix")}</label>
                 <span className="tabular text-sm font-medium">{videoVolume}%</span>
               </div>
               <input
@@ -180,19 +176,17 @@ export default function SoundtrackControl({
                 if (e.target.checked) trackFeature("soundtrack", "loop");
               }}
               className="accent-film-600"
-            />
-            Loop the track if it&apos;s shorter than the video
-          </label>
+            />{tr("Loop the track if it's shorter than the video")}</label>
         </>
       )}
 
       {error && (
         <p role="alert" className="text-xs text-[var(--error)]">
-          {error}
+          {tr(error)}
         </p>
       )}
       {file && muted && (
-        <p className={cn("text-xs text-[var(--warning)]")}>The sound is off, so the export has no soundtrack either.</p>
+        <p className={cn("text-xs text-[var(--warning)]")}>{tr("The sound is off, so the export has no soundtrack either.")}</p>
       )}
     </div>
   );

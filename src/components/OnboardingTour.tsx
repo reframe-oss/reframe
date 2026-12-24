@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 
@@ -171,6 +173,7 @@ function Tooltip({
   onSkip,
   tooltipRef,
 }: TooltipProps) {
+  const { t: tr } = useTranslation();
   const [style, setStyle] = useState<React.CSSProperties>(() =>
     getTooltipStyle(rect, step.position, DEFAULT_TOOLTIP_WIDTH, DEFAULT_TOOLTIP_HEIGHT),
   );
@@ -197,7 +200,7 @@ function Tooltip({
       ref={tooltipRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`Onboarding step ${stepIndex + 1} of ${totalSteps}: ${step.title}`}
+      aria-label={tr(`Onboarding step ${stepIndex + 1} of ${totalSteps}: ${step.title}`)}
       className="enter fixed z-[9999] w-80 rounded-panel shadow-[var(--shadow-overlay)] border
         bg-[var(--surface)]
         border-[var(--border)]
@@ -216,21 +219,19 @@ function Tooltip({
       <div className="p-5">
         {/* Step counter */}
         <p className="marker mb-2">
-          ({stepIndex + 1} of {totalSteps})
+          ({stepIndex + 1}{tr(" of ")}{totalSteps})
         </p>
 
-        <h2 className="serif text-2xl leading-tight mb-2">{step.title}</h2>
+        <h2 className="serif text-2xl leading-tight mb-2">{tr(step.title)}</h2>
         <p className="text-sm text-[var(--muted)] leading-relaxed mb-4">
-          {step.description}
+          {tr(step.description)}
         </p>
 
         <div className="flex items-center justify-between gap-3">
           <button
             onClick={onSkip}
             className="link text-xs text-[var(--muted)] hover:text-[var(--text)]"
-          >
-            Skip tour
-          </button>
+          >{tr("Skip tour")}</button>
           <button
             onClick={onNext}
             ref={(el) => {
@@ -238,7 +239,7 @@ function Tooltip({
             }}
             className="btn btn-solid btn-sm"
           >
-            {isLast ? "Done" : "Next"}
+            {tr(isLast ? "Done" : "Next")}
           </button>
         </div>
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { CROP_ASPECTS, cropForAspect, cropPixels, FULL_FRAME, isFullFrame, MIN_CROP, clampCrop, type CropAspectId, type CropRect } from "@/lib/crop";
 import { trackFeature } from "@/lib/featureTelemetry";
 import { cn } from "@/lib/utils";
@@ -32,6 +34,7 @@ const FIELDS = [
  * the resulting size in pixels, and a reset.
  */
 export default function CropControl({ crop, aspect, outputRatio, source, onAspectChange, onChange }: Props) {
+  const { t: tr } = useTranslation();
   const rect = crop ?? FULL_FRAME;
   const sourceRatio = source && source.height > 0 ? source.width / source.height : 16 / 9;
   const choices: { id: CropAspectId; label: string }[] = [
@@ -56,7 +59,7 @@ export default function CropControl({ crop, aspect, outputRatio, source, onAspec
 
   return (
     <div className="space-y-3">
-      <div role="group" aria-label="Crop shape" className="grid grid-cols-3 gap-1.5">
+      <div role="group" aria-label={tr("Crop shape")} className="grid grid-cols-3 gap-1.5">
         {choices.map(({ id, label }) => (
           <button
             key={id}
@@ -65,7 +68,7 @@ export default function CropControl({ crop, aspect, outputRatio, source, onAspec
             onClick={() => chooseAspect(id)}
             className="choice tabular min-h-[40px] px-2 py-1.5 text-sm"
           >
-            {label}
+            {tr(label)}
           </button>
         ))}
       </div>
@@ -73,14 +76,14 @@ export default function CropControl({ crop, aspect, outputRatio, source, onAspec
       <div className="grid grid-cols-4 gap-2">
         {FIELDS.map(({ key, label }) => (
           <label key={key} className="block">
-            <span className="label mb-1 block">{label} %</span>
+            <span className="label mb-1 block">{tr(label)} %</span>
             <input
               type="number"
               inputMode="decimal"
               min={0}
               max={100}
               step={1}
-              aria-label={`Crop ${label.toLowerCase()} in percent`}
+              aria-label={tr(`Crop ${label.toLowerCase()} in percent`)}
               value={Math.round(rect[key] * 1000) / 10}
               onChange={(e) => setField(key, Number(e.target.value))}
               disabled={aspect !== "free" && (key === "width" || key === "height")}
@@ -92,7 +95,7 @@ export default function CropControl({ crop, aspect, outputRatio, source, onAspec
 
       <div className="flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
         <span className="tabular" aria-live="polite">
-          {isFullFrame(crop) ? "Whole frame" : pixels ? `Keeps ${pixels.width} × ${pixels.height} px` : "Cropped"}
+          {tr(isFullFrame(crop) ? "Whole frame" : pixels ? `Keeps ${pixels.width} × ${pixels.height} px` : "Cropped")}
         </span>
         <button
           type="button"
@@ -103,13 +106,9 @@ export default function CropControl({ crop, aspect, outputRatio, source, onAspec
             trackFeature("crop_tool", "reset");
           }}
           className="btn btn-ghost btn-sm"
-        >
-          Reset crop
-        </button>
+        >{tr("Reset crop")}</button>
       </div>
-      <p className="text-xs text-[var(--muted)]">
-        Drag the box on the preview to move it, or its edges to resize. The crop is applied before rotation and resizing.
-      </p>
+      <p className="text-xs text-[var(--muted)]">{tr("Drag the box on the preview to move it, or its edges to resize. The crop is applied before rotation and resizing.")}</p>
     </div>
   );
 }

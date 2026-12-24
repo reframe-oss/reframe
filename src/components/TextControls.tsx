@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { EditRecipe, TextOverlay } from "@/lib/types";
 import { createDefaultTextOverlay } from "@/lib/text-overlay";
 import { captionOverlays, MAX_CAPTION_FILE_BYTES, parseCaptions } from "@/lib/captions";
@@ -56,13 +58,14 @@ function TimeField({
   validate: (value: number | undefined) => string | null;
   onCommit: (value: number | undefined) => void;
 }) {
+  const { t: tr } = useTranslation();
   const [draft, setDraft] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const id = `text-${label.toLowerCase().replace(/\W+/g, "-")}`;
   return (
     <div>
       <label htmlFor={id} className="mb-0.5 block text-2xs text-[var(--muted)]">
-        {shortLabel}
+        {tr(shortLabel)}
       </label>
       <input
         id={id}
@@ -71,8 +74,8 @@ function TimeField({
         min={0}
         step={0.1}
         value={draft ?? showSeconds(value)}
-        placeholder={placeholder}
-        aria-label={label}
+        placeholder={tr(placeholder)}
+        aria-label={tr(label)}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         onFocus={() => setDraft(showSeconds(value))}
@@ -92,7 +95,7 @@ function TimeField({
       />
       {error && (
         <p id={`${id}-error`} className="mt-1 text-2xs text-[var(--error)]">
-          {error}
+          {tr(error)}
         </p>
       )}
     </div>
@@ -112,6 +115,7 @@ export default function TextControls({
   videoRef,
   outputHeight = 1080,
 }: TextControlsProps) {
+  const { t: tr } = useTranslation();
   const { customFonts, addFonts, removeFont, getErrors } = useFontManager();
   const captionInputRef = useRef<HTMLInputElement>(null);
   const [captionNotice, setCaptionNotice] = useState<{ tone: "info" | "error"; text: string } | null>(null);
@@ -213,17 +217,13 @@ export default function TextControls({
           onClick={handleAddText}
           className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] font-semibold text-sm hover:bg-[var(--border)] transition-colors"
         >
-          <Plus size={14} />
-          Add Text
-        </button>
+          <Plus size={14} />{tr("Add Text")}</button>
         <button
           type="button"
           onClick={() => captionInputRef.current?.click()}
           className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] font-semibold text-sm hover:bg-[var(--border)] transition-colors"
         >
-          <Captions size={14} />
-          Import captions
-        </button>
+          <Captions size={14} />{tr("Import captions")}</button>
       </div>
       <input
         ref={captionInputRef}
@@ -248,7 +248,7 @@ export default function TextControls({
       {/* Text Overlay List */}
       {textOverlays.length > 1 && (
         <div className="flex items-center justify-between text-xs text-[var(--muted)]">
-          <span>{textOverlays.length} text items</span>
+          <span>{textOverlays.length}{tr(" text items")}</span>
           <button
             type="button"
             onClick={() => {
@@ -257,9 +257,7 @@ export default function TextControls({
               setCaptionNotice(null);
             }}
             className="underline underline-offset-2 hover:text-[var(--text)]"
-          >
-            Remove all
-          </button>
+          >{tr("Remove all")}</button>
         </div>
       )}
       {textOverlays.length > 0 && (
@@ -281,7 +279,7 @@ export default function TextControls({
                 <span className="truncate">{overlay.text || "(empty)"}</span>
                 {(overlay.start !== undefined || overlay.end !== undefined) && (
                   <span className="shrink-0 tabular-nums text-[var(--muted)] font-normal">
-                    {formatCueTime(overlay.start ?? 0)}–{overlay.end !== undefined ? formatCueTime(overlay.end) : "end"}
+                    {formatCueTime(overlay.start ?? 0)}–{tr(overlay.end !== undefined ? formatCueTime(overlay.end) : "end")}
                   </span>
                 )}
               </button>
@@ -289,7 +287,7 @@ export default function TextControls({
                 type="button"
                 onClick={() => handleRemoveText(overlay.id)}
                 className="w-5 h-5 flex items-center justify-center rounded text-[var(--error)] hover:bg-[var(--error-bg)] transition-colors"
-                aria-label={`Remove text overlay ${idx + 1}`}
+                aria-label={tr(`Remove text overlay ${idx + 1}`)}
               >
                 <Trash2 size={13} />
               </button>
@@ -303,14 +301,12 @@ export default function TextControls({
         <div className="space-y-3 pt-2 border-t border-[var(--border)]">
           {/* Text Input */}
           <div>
-            <label htmlFor="text-input" className="text-xs text-[var(--muted)] font-medium mb-1 block">
-              Text
-            </label>
+            <label htmlFor="text-input" className="text-xs text-[var(--muted)] font-medium mb-1 block">{tr("Text")}</label>
             <textarea
               id="text-input"
               value={selectedOverlay.text}
               onChange={(e) => handleUpdateText(selectedTextId!, { text: e.target.value })}
-              placeholder="Enter text here"
+              placeholder={tr("Enter text here")}
               className="w-full px-2 py-1.5 text-xs rounded border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] placeholder-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-film-500 resize-none"
               rows={2}
             />
@@ -331,12 +327,9 @@ export default function TextControls({
           {/* Font Size Slider */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label htmlFor="font-size-slider" className="text-xs text-[var(--muted)] font-medium">
-                Font Size
-              </label>
+              <label htmlFor="font-size-slider" className="text-xs text-[var(--muted)] font-medium">{tr("Font Size")}</label>
               <span className="text-xs text-[var(--text)] font-semibold">
-                {selectedOverlay.fontSize}px
-              </span>
+                {selectedOverlay.fontSize}{tr("px")}</span>
             </div>
             <input
               id="font-size-slider"
@@ -365,9 +358,7 @@ export default function TextControls({
 
           {/* Font Weight */}
           <div>
-            <legend className="text-xs text-[var(--muted)] font-medium mb-1 block">
-              Weight
-            </legend>
+            <legend className="text-xs text-[var(--muted)] font-medium mb-1 block">{tr("Weight")}</legend>
             <div className="grid grid-cols-3 gap-1">
               {(["normal", "bold", "900"] as const).map((weight) => (
                 <button
@@ -385,7 +376,7 @@ export default function TextControls({
                     fontWeight: weight === "normal" ? 400 : weight === "bold" ? 700 : 900,
                   }}
                 >
-                  {weight === "900" ? "Heavy" : weight.charAt(0).toUpperCase() + weight.slice(1)}
+                  {tr(weight === "900" ? "Heavy" : weight.charAt(0).toUpperCase() + weight.slice(1))}
                 </button>
               ))}
             </div>
@@ -393,7 +384,7 @@ export default function TextControls({
 
           {/* When the text shows */}
           <fieldset>
-            <legend className="text-xs text-[var(--muted)] font-medium mb-1 block">Shows (seconds of the video)</legend>
+            <legend className="text-xs text-[var(--muted)] font-medium mb-1 block">{tr("Shows (seconds of the video)")}</legend>
             <div className="grid grid-cols-2 gap-2">
               <TimeField
                 key={`${selectedOverlay.id}-start`}
@@ -438,9 +429,7 @@ export default function TextControls({
                   handleUpdateText(selectedOverlay.id, { start: t, end });
                   trackFeature("text_tool", "set_timing");
                 }}
-              >
-                Start at playhead
-              </button>
+              >{tr("Start at playhead")}</button>
               <button
                 type="button"
                 className="underline underline-offset-2 hover:text-[var(--text)]"
@@ -450,17 +439,13 @@ export default function TextControls({
                   handleUpdateText(selectedOverlay.id, { end: t });
                   trackFeature("text_tool", "set_timing");
                 }}
-              >
-                End at playhead
-              </button>
+              >{tr("End at playhead")}</button>
               {(selectedOverlay.start !== undefined || selectedOverlay.end !== undefined) && (
                 <button
                   type="button"
                   className="underline underline-offset-2 hover:text-[var(--text)]"
                   onClick={() => handleUpdateText(selectedOverlay.id, { start: undefined, end: undefined })}
-                >
-                  Whole video
-                </button>
+                >{tr("Whole video")}</button>
               )}
             </div>
           </fieldset>
@@ -474,9 +459,7 @@ export default function TextControls({
                 if (e.target.checked) trackFeature("text_tool", "caption_box");
               }}
               className="accent-film-600"
-            />
-            Dark box behind the text (caption style)
-          </label>
+            />{tr("Dark box behind the text (caption style)")}</label>
         </div>
       )}
     </div>

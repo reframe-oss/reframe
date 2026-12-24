@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { useVideoEditor } from "@/hooks/useVideoEditor";
 import { TextOverlay, isAudioFormat } from "@/lib/types";
@@ -86,6 +88,7 @@ function AccordionSection({
   /** Scroll the section to the top of its scroll area when opened (the output panel), so its content shows instead of opening below the fold. */
   revealOnOpen?: boolean;
 }) {
+  const { t: tr } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
   return (
     <div ref={sectionRef}>
@@ -121,9 +124,9 @@ function AccordionSection({
           >
             {icon}
           </span>
-          <span className="flex-1 text-sm font-medium text-[var(--text)]">{title}</span>
+          <span className="flex-1 text-sm font-medium text-[var(--text)]">{tr(title)}</span>
           {summary && (
-            <span className="tabular truncate text-xs text-[var(--muted)]">{summary}</span>
+            <span className="tabular truncate text-xs text-[var(--muted)]">{tr(summary)}</span>
           )}
           <ChevronDown
             size={15}
@@ -163,10 +166,11 @@ function SectionHead({
   children?: React.ReactNode;
   visuallyHidden?: boolean;
 }) {
+  const { t: tr } = useTranslation();
   if (visuallyHidden) {
     return (
       <h2 id={id} className="sr-only">
-        {title}
+        {tr(title)}
       </h2>
     );
   }
@@ -176,7 +180,7 @@ function SectionHead({
         ({marker})
       </span>
       <h2 id={id} className="serif text-2xl leading-none">
-        {title}
+        {tr(title)}
       </h2>
       {children && <div className="ml-auto flex items-center gap-1">{children}</div>}
     </div>
@@ -201,6 +205,7 @@ const SHORTCUTS: { keys: string[]; label: string }[] = [
 
 /** Collapsible list of keyboard shortcuts (also toggled with "?"). */
 function KeyboardShortcutsPanel({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  const { t: tr } = useTranslation();
   return (
     <div className="border-b border-[var(--border)]">
       <button
@@ -211,7 +216,7 @@ function KeyboardShortcutsPanel({ open, onToggle }: { open: boolean; onToggle: (
         className="group flex min-h-[46px] w-full items-center gap-2 px-1 py-2 text-left text-sm text-[var(--text-secondary)] transition-colors duration-fast hover:text-[var(--text)]"
       >
         <Keyboard size={15} aria-hidden="true" className="text-[var(--muted)] group-hover:text-[var(--text)]" />
-        <span className="flex-1">Keyboard shortcuts</span>
+        <span className="flex-1">{tr("Keyboard shortcuts")}</span>
         <kbd className="kbd">?</kbd>
       </button>
 
@@ -219,7 +224,7 @@ function KeyboardShortcutsPanel({ open, onToggle }: { open: boolean; onToggle: (
         <ul id="keyboard-shortcuts-list" className="enter grid gap-x-8 gap-y-2 px-1 pb-4 pt-1 sm:grid-cols-2" style={{ "--enter-delay": "0ms" } as React.CSSProperties}>
           {SHORTCUTS.map(({ keys, label }) => (
             <li key={label + keys.join()} className="flex items-center justify-between gap-3">
-              <span className="text-xs text-[var(--muted)]">{label}</span>
+              <span className="text-xs text-[var(--muted)]">{tr(label)}</span>
               <span className="flex shrink-0 items-center gap-1">
                 {keys.map((k) =>
                   k === "–" ? (
@@ -246,6 +251,7 @@ function qualityLabel(crf: number) {
 }
 
 export default function VideoEditor() {
+  const { t: tr } = useTranslation();
   const {
     file,
     duration,
@@ -454,9 +460,9 @@ export default function VideoEditor() {
       <OnboardingTour />
 
       <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {status === "exporting" && progress % 10 === 0 && `Exporting video: ${progress}%`}
-        {status === "done" && "Export complete. Video ready to download."}
-        {status === "error" && `Export failed: ${error}`}
+        {status === "exporting" && progress % 10 === 0 && tr(`Exporting video: ${progress}%`)}
+        {status === "done" && tr("Export complete. Video ready to download.")}
+        {status === "error" && tr(`Export failed: ${error}`)}
       </div>
 
       <div
@@ -467,26 +473,23 @@ export default function VideoEditor() {
         )}
       >
         {file ? (
-          <h1 className="sr-only">Reframe editor</h1>
+          <h1 className="sr-only">{tr("Reframe editor")}</h1>
         ) : (
           // Editorial opening: the headline rises line by line out of a mask,
           // as the reference's titles do. Copy stays plain and functional.
           <header className="mb-8 grid gap-5 sm:mb-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end lg:gap-8">
             <h1 className="display text-[2.125rem] sm:text-5xl xl:text-6xl">
               <span className="line-mask">
-                <span>Resize, trim and export</span>
+                <span>{tr("Resize, trim and export")}</span>
               </span>
               <span className="line-mask" style={{ "--enter-delay": "90ms" } as React.CSSProperties}>
-                <span>video in your browser</span>
+                <span>{tr("video in your browser")}</span>
               </span>
             </h1>
             <p
               className="enter max-w-sm text-sm leading-6 text-[var(--text-secondary)]"
               style={{ "--enter-delay": "260ms" } as React.CSSProperties}
-            >
-              Reformat a clip for any platform without an account, an upload or a watermark.
-              Everything runs on this device.
-            </p>
+            >{tr("Reformat a clip for any platform without an account, an upload or a watermark. Everything runs on this device.")}</p>
           </header>
         )}
 
@@ -531,9 +534,7 @@ export default function VideoEditor() {
 
             {file && file.size > 100 * 1024 * 1024 && (
               <p role="status" className="callout callout-warning text-xs">
-                <AlertTriangle size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--warning)]" />
-                Large file: export can take several minutes. Keep this tab in the foreground.
-              </p>
+                <AlertTriangle size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--warning)]" />{tr("Large file: export can take several minutes. Keep this tab in the foreground.")}</p>
             )}
 
             {status === "error" && error && (
@@ -541,14 +542,12 @@ export default function VideoEditor() {
                 <AlertTriangle size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--error)]" />
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">
-                    {error.includes("Validation Failed") ? "This file can't be opened" : "Export didn't finish"}
+                    {tr(error.includes("Validation Failed") ? "This file can't be opened" : "Export didn't finish")}
                   </p>
-                  <p className="mt-0.5 text-[var(--text-secondary)]">{error}</p>
+                  <p className="mt-0.5 text-[var(--text-secondary)]">{tr(error)}</p>
                   {!error.includes("Validation Failed") && (
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <button type="button" onClick={handleExport} className="btn btn-primary btn-sm">
-                        Retry export
-                      </button>
+                      <button type="button" onClick={handleExport} className="btn btn-primary btn-sm">{tr("Retry export")}</button>
                     </div>
                   )}
                 </div>
@@ -777,27 +776,23 @@ export default function VideoEditor() {
                       (3)
                     </span>
                   )}
-                  <h2 id="output-heading" className="serif text-2xl leading-none">
-                    Output
-                  </h2>
+                  <h2 id="output-heading" className="serif text-2xl leading-none">{tr("Output")}</h2>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={handleCopyLink}
                     className="btn btn-ghost btn-sm"
-                    title="Copy a link that reopens Reframe with these settings"
+                    title={tr("Copy a link that reopens Reframe with these settings")}
                   >
                     {shareCopied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-                    {shareCopied ? "Copied" : "Copy settings link"}
+                    {tr(shareCopied ? "Copied" : "Copy settings link")}
                   </button>
                 </div>
               </div>
 
               {!file && (
-                <p className="border-b border-[var(--border)] px-4 py-3 text-xs text-[var(--muted)]">
-                  Open a video to choose its output size, format and quality.
-                </p>
+                <p className="border-b border-[var(--border)] px-4 py-3 text-xs text-[var(--muted)]">{tr("Open a video to choose its output size, format and quality.")}</p>
               )}
 
               <div data-scroll-area className="min-h-0 flex-1 divide-y divide-[var(--border)] overflow-y-auto overscroll-contain px-3">
@@ -846,13 +841,12 @@ export default function VideoEditor() {
                   revealOnOpen
                   icon={<Layers size={15} />}
                   title="Size and framing"
-                  summary={`${output.presetLabel} · ${output.framing}`}
+                  summary={`${tr(output.presetLabel)} · ${tr(output.framing)}`}
                   isOpen={openSections.resize}
                   onToggle={() => toggleSection("resize")}
                 >
                   {recommendedPreset && (
-                    <p className="callout callout-info mb-3 px-3 py-2 text-xs">
-                      Suggested for this {recommendedPreset.label.replace(/\s/g, "")} video:{" "}
+                    <p className="callout callout-info mb-3 px-3 py-2 text-xs">{tr("Suggested for this ")}{recommendedPreset.label.replace(/\s/g, "")}{tr(" video:")}{" "}
                       {(recommendedPreset.platform.split("·")[0] ?? "").trim()}
                     </p>
                   )}
@@ -885,16 +879,16 @@ export default function VideoEditor() {
                 {file && (
                   <dl className="grid grid-cols-3 divide-x divide-[var(--border)] text-xs lg:[@media(max-height:820px)]:hidden">
                     <div className="pr-3">
-                      <dt className="text-[var(--muted)]">Format</dt>
+                      <dt className="text-[var(--muted)]">{tr("Format")}</dt>
                       <dd className="mt-0.5 font-medium">{output.summary.format}</dd>
                     </div>
                     <div className="px-3">
-                      <dt className="text-[var(--muted)]">Size</dt>
+                      <dt className="text-[var(--muted)]">{tr("Size")}</dt>
                       <dd className="tabular mt-0.5 font-medium">{output.summary.resolution}</dd>
                     </div>
                     <div className="pl-3">
-                      <dt className="text-[var(--muted)]">Quality</dt>
-                      <dd className="mt-0.5 font-medium">{isAudioFormat(recipe.format) ? output.summary.quality : qualityLabel(recipe.quality)}</dd>
+                      <dt className="text-[var(--muted)]">{tr("Quality")}</dt>
+                      <dd className="mt-0.5 font-medium">{tr(isAudioFormat(recipe.format) ? output.summary.quality : qualityLabel(recipe.quality))}</dd>
                     </div>
                   </dl>
                 )}
@@ -903,7 +897,7 @@ export default function VideoEditor() {
                   type="button"
                   onClick={handleExport}
                   disabled={exportDisabled}
-                  title={!file ? "Open a video to enable export" : `Export (${exportShortcut})`}
+                  title={tr(!file ? "Open a video to enable export" : `Export (${exportShortcut})`)}
                   // Hidden on mobile — replaced by the fixed bottom bar below.
                   // After a successful export, Download is the primary action,
                   // so this steps down to secondary.
@@ -913,20 +907,17 @@ export default function VideoEditor() {
                   )}
                 >
                   <Download size={16} aria-hidden="true" />
-                  {isProcessing ? "Exporting…" : status === "done" ? "Export again" : "Export video"}
+                  {tr(isProcessing ? "Exporting…" : status === "done" ? "Export again" : "Export video")}
                 </button>
                 <div className="hidden items-center justify-between text-2xs text-[var(--muted)] lg:flex">
                   <span>
-                    <kbd className="kbd">{isMac ? "⌘" : "Ctrl"}</kbd> <kbd className="kbd">Enter</kbd> to export
-                  </span>
+                    <kbd className="kbd">{tr(isMac ? "⌘" : "Ctrl")}</kbd> <kbd className="kbd">{tr("Enter")}</kbd>{tr(" to export")}</span>
                   <button
                     type="button"
                     onClick={resetSettings}
                     className="link rounded text-[var(--muted)] hover:text-[var(--text)]"
-                    title="Reset every setting to its default (undoable)"
-                  >
-                    Reset settings
-                  </button>
+                    title={tr("Reset every setting to its default (undoable)")}
+                  >{tr("Reset settings")}</button>
                 </div>
               </div>
             </section>
@@ -944,7 +935,7 @@ export default function VideoEditor() {
                 {output.summary.format} · {output.summary.resolution}
               </p>
               <p className="truncate text-[var(--muted)]">
-                {isAudioFormat(recipe.format) ? output.summary.quality : `${qualityLabel(recipe.quality)} quality`}
+                {tr(isAudioFormat(recipe.format) ? output.summary.quality : `${qualityLabel(recipe.quality)} quality`)}
               </p>
             </div>
             <button
@@ -954,7 +945,7 @@ export default function VideoEditor() {
               className="btn btn-primary btn-lg shrink-0"
             >
               <Download size={16} aria-hidden="true" />
-              {isProcessing ? "Exporting…" : "Export"}
+              {tr(isProcessing ? "Exporting…" : "Export")}
             </button>
           </div>
         </div>

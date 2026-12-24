@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { EditRecipe } from "@/lib/types";
 
 interface Props {
@@ -30,6 +32,7 @@ export function hasAdjustments(recipe: EditRecipe) {
 
 /** Brightness / contrast / saturation / sharpness sliders with per-control reset. */
 export default function AdjustmentsControl({ recipe, onChange }: Props) {
+  const { t: tr } = useTranslation();
   return (
     <div className="space-y-4">
       {ADJUSTMENTS.map(({ key, label, min, max, step, neutral, format }) => {
@@ -39,7 +42,7 @@ export default function AdjustmentsControl({ recipe, onChange }: Props) {
           <div key={key}>
             <div className="flex items-center justify-between gap-2">
               <label htmlFor={id} className="label">
-                {label}
+                {tr(label)}
               </label>
               <div className="flex items-center gap-1">
                 <span className="tabular text-xs text-[var(--muted)]">{format(value)}</span>
@@ -48,10 +51,8 @@ export default function AdjustmentsControl({ recipe, onChange }: Props) {
                   onClick={() => onChange({ [key]: neutral })}
                   disabled={value === neutral}
                   className="btn btn-ghost btn-sm h-6 min-h-0 px-1.5 text-2xs"
-                  aria-label={`Reset ${label.toLowerCase()}`}
-                >
-                  Reset
-                </button>
+                  aria-label={tr(`Reset ${label.toLowerCase()}`)}
+                >{tr("Reset")}</button>
               </div>
             </div>
             <input
@@ -62,13 +63,13 @@ export default function AdjustmentsControl({ recipe, onChange }: Props) {
               step={step}
               value={value}
               onChange={(e) => onChange({ [key]: Number(e.target.value) })}
-              aria-valuetext={format(value)}
+              aria-valuetext={tr(format(value))}
               className="mt-1 w-full cursor-pointer"
             />
           </div>
         );
       })}
-      <p className="hint">Brightness, contrast and saturation preview live; sharpness applies on export.</p>
+      <p className="hint">{tr("Brightness, contrast and saturation preview live; sharpness applies on export.")}</p>
     </div>
   );
 }

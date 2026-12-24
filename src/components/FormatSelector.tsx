@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { EditRecipe, type OutputFormat } from "@/lib/types";
 import { Film } from "lucide-react";
 
@@ -18,12 +20,11 @@ const FORMAT_OPTIONS = [
 ] as const satisfies readonly { id: OutputFormat; label: string; description: string }[];
 
 export default function FormatSelector({ recipe, onChange }: Props) {
+  const { t: tr } = useTranslation();
   return (
     <div>
       <div id="format-label" className="mb-2 flex items-center gap-2 text-sm font-medium">
-        <Film size={15} aria-hidden="true" className="text-[var(--muted)]" />
-        Format
-      </div>
+        <Film size={15} aria-hidden="true" className="text-[var(--muted)]" />{tr("Format")}</div>
       <div role="group" aria-labelledby="format-label" className="grid grid-cols-3 gap-1.5">
         {FORMAT_OPTIONS.map((option) => (
           <button
@@ -33,12 +34,12 @@ export default function FormatSelector({ recipe, onChange }: Props) {
             aria-pressed={recipe.format === option.id}
             className="choice min-h-[36px] px-2 text-xs font-medium"
           >
-            {option.label}
+            {tr(option.label)}
           </button>
         ))}
       </div>
       <p className="hint mt-2">
-        {FORMAT_OPTIONS.find((o) => o.id === recipe.format)?.description}
+        {tr(FORMAT_OPTIONS.find((o) => o.id === recipe.format)?.description)}
       </p>
     </div>
   );

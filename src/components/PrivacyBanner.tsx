@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useEffect, useState } from "react";
 import { ShieldCheck, X } from "lucide-react";
 
@@ -14,6 +16,7 @@ const DISMISS_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
  * banner does not reappear for 7 days.
  */
 export default function PrivacyBanner() {
+  const { t: tr } = useTranslation();
   // Rendered visible in the static HTML so first-time visitors see no layout
   // shift (it used to mount hidden and appear after hydration, pushing the
   // upload area down — the page's only measured CLS). For visitors who
@@ -53,7 +56,7 @@ export default function PrivacyBanner() {
   return (
     <div
       role="note"
-      aria-label="Privacy information"
+      aria-label={tr("Privacy information")}
       data-privacy-banner=""
       // Hairlines above and below instead of a card; same footprint as before
       // so the pre-paint hide/show never shifts layout.
@@ -66,19 +69,14 @@ export default function PrivacyBanner() {
         className="mt-0.5 shrink-0 text-[var(--success)]"
       />
       <div className="min-w-0 text-sm leading-relaxed">
-        <p className="font-medium text-[var(--text)]">
-          Your videos never leave your device.
-        </p>
-        <p className="mt-0.5 text-[var(--muted)]">
-          Processing is done entirely in your browser using FFmpeg.wasm. No
-          server, no upload, no account required.
-        </p>
+        <p className="font-medium text-[var(--text)]">{tr("Your videos never leave your device.")}</p>
+        <p className="mt-0.5 text-[var(--muted)]">{tr("Processing is done entirely in your browser using FFmpeg.wasm. No server, no upload, no account required.")}</p>
       </div>
       <button
         type="button"
         onClick={dismiss}
-        aria-label="Dismiss privacy notice"
-        title="Dismiss for 7 days"
+        aria-label={tr("Dismiss privacy notice")}
+        title={tr("Dismiss for 7 days")}
         className="btn btn-ghost btn-icon btn-sm absolute right-2 top-2"
       >
         <X size={16} aria-hidden="true" />

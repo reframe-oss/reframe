@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useRef, useState, useEffect, useCallback } from "react";
 import { Film, Upload } from "lucide-react";
 import { cn, formatBytes, formatDuration } from "@/lib/utils";
@@ -16,36 +18,29 @@ interface Props {
 const SUPPORTED_FORMATS = "MP4, MOV, WebM, MKV and AVI";
 
 function UploadRequirements() {
+  const { t: tr } = useTranslation();
   return (
     <section aria-labelledby="upload-requirements-title" className="px-1">
-      <h2 id="upload-requirements-title" className="sr-only">
-        Before you upload
-      </h2>
+      <h2 id="upload-requirements-title" className="sr-only">{tr("Before you upload")}</h2>
       <dl className="grid gap-x-8 gap-y-5 text-xs sm:grid-cols-3">
         <div>
           <dt className="marker">
-            <span aria-hidden="true">(</span>Formats<span aria-hidden="true">)</span>
+            <span aria-hidden="true">(</span>{tr("Formats")}<span aria-hidden="true">)</span>
           </dt>
           <dd className="mt-2 max-w-[34ch] leading-5 text-[var(--muted)]">
-            {SUPPORTED_FORMATS}. MP4 with H.264 video and AAC audio is the most reliable.
-          </dd>
+            {tr(SUPPORTED_FORMATS)}{tr(". MP4 with H.264 video and AAC audio is the most reliable.")}</dd>
         </div>
         <div>
           <dt className="marker">
-            <span aria-hidden="true">(</span>File size<span aria-hidden="true">)</span>
+            <span aria-hidden="true">(</span>{tr("File size")}<span aria-hidden="true">)</span>
           </dt>
-          <dd className="mt-2 max-w-[34ch] leading-5 text-[var(--muted)]">
-            Up to {formatBytes(MAX_FILE_SIZE)}. Export loads the whole file into browser memory, so files
-            over {formatBytes(WARNING_FILE_SIZE)} can fail on devices with little RAM.
-          </dd>
+          <dd className="mt-2 max-w-[34ch] leading-5 text-[var(--muted)]">{tr("Up to ")}{formatBytes(MAX_FILE_SIZE)}{tr(". Export loads the whole file into browser memory, so files over ")}{formatBytes(WARNING_FILE_SIZE)}{tr(" can fail on devices with little RAM.")}</dd>
         </div>
         <div>
           <dt className="marker">
-            <span aria-hidden="true">(</span>Output<span aria-hidden="true">)</span>
+            <span aria-hidden="true">(</span>{tr("Output")}<span aria-hidden="true">)</span>
           </dt>
-          <dd className="mt-2 max-w-[34ch] leading-5 text-[var(--muted)]">
-            MP4, WebM, MKV or GIF, sized for each platform or to your own dimensions.
-          </dd>
+          <dd className="mt-2 max-w-[34ch] leading-5 text-[var(--muted)]">{tr("MP4, WebM, MKV or GIF, sized for each platform or to your own dimensions.")}</dd>
         </div>
       </dl>
     </section>
@@ -64,6 +59,7 @@ interface FileInfoProps {
 }
 
 function FileInfo({ currentFile, duration, fileError, onChangeClick }: FileInfoProps) {
+  const { t: tr } = useTranslation();
   const ext = currentFile?.name.includes(".") ? currentFile.name.split(".").pop() : "video";
   return (
     <div>
@@ -83,22 +79,20 @@ function FileInfo({ currentFile, duration, fileError, onChangeClick }: FileInfoP
             {" · "}
             {formatBytes(currentFile?.size ?? 0)}
             {" · "}
-            {duration > 0 ? formatDuration(duration) : "Reading duration…"}
+            {tr(duration > 0 ? formatDuration(duration) : "Reading duration…")}
           </p>
         </div>
         <button
           type="button"
           onClick={onChangeClick}
           className="btn btn-secondary btn-sm shrink-0"
-          title="Choose a different video (Ctrl+O)"
-        >
-          Replace video
-        </button>
+          title={tr("Choose a different video (Ctrl+O)")}
+        >{tr("Replace video")}</button>
       </div>
 
       {fileError && (
         <p role="alert" className="mt-2 text-xs font-medium text-[var(--error)]">
-          {fileError}
+          {tr(fileError)}
         </p>
       )}
     </div>
@@ -127,6 +121,7 @@ function DropZone({
   onClick,
   onKeyDown,
 }: DropZoneProps) {
+  const { t: tr } = useTranslation();
   return (
     <div
       id="upload-zone"
@@ -170,10 +165,10 @@ function DropZone({
       </div>
       <div className="relative">
         <p id="upload-zone-title" className="display text-2xl text-[var(--viewer-text)] sm:text-3xl">
-          {dragging ? "Drop to open this video" : "Choose a video or drag it here"}
+          {tr(dragging ? "Drop to open this video" : "Choose a video or drag it here")}
         </p>
         <p id="upload-zone-hint" className="mt-2 text-sm text-[var(--viewer-muted)]">
-          {SUPPORTED_FORMATS} up to {formatBytes(MAX_FILE_SIZE)}
+          {tr(SUPPORTED_FORMATS)}{tr(" up to ")}{formatBytes(MAX_FILE_SIZE)}
         </p>
       </div>
       {/* Visual affordance only: the whole zone is the button, so this can't
@@ -181,20 +176,18 @@ function DropZone({
       <span
         aria-hidden="true"
         className="relative inline-flex min-h-[2.25rem] items-center gap-3 rounded-pill bg-[var(--viewer-text)] px-4 text-sm font-medium text-[var(--viewer)] transition-transform duration-fast group-active:scale-[0.97]"
-      >
-        Choose video
-        <span className="hidden text-xs opacity-70 sm:inline">Ctrl O</span>
+      >{tr("Choose video")}<span className="hidden text-xs opacity-70 sm:inline">{tr("Ctrl O")}</span>
       </span>
 
       {/* Errors sit on the dark screen, so they use the dark-theme error tint. */}
       {error && (
         <p role="alert" className="relative max-w-md rounded-control border border-[var(--viewer-error)] px-3 py-2 text-xs text-[var(--viewer-text)]">
-          {error}
+          {tr(error)}
         </p>
       )}
       {fileError && (
         <p role="alert" className="relative max-w-md text-sm text-[var(--viewer-error)]">
-          {fileError}
+          {tr(fileError)}
         </p>
       )}
     </div>
@@ -207,6 +200,7 @@ export default function FileUpload({
   fileError,
   duration,
 }: Props) {
+  const { t: tr } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [dragging, setDragging] = useState(false);
@@ -321,7 +315,7 @@ export default function FileUpload({
           <div className="absolute inset-6 rounded-[4px] border border-white/40" aria-hidden="true" />
           <div className="flex flex-col items-center gap-4 text-center text-[var(--viewer-text)]">
             <Film size={26} aria-hidden="true" />
-            <p className="display text-4xl">Drop to open this video</p>
+            <p className="display text-4xl">{tr("Drop to open this video")}</p>
           </div>
         </div>
       )}
@@ -330,12 +324,12 @@ export default function FileUpload({
       <div className="space-y-2">
         {error && currentFile && (
           <p role="alert" className="text-sm text-[var(--error)]">
-            {error}
+            {tr(error)}
           </p>
         )}
         {warning && (
           <p role="status" className="callout callout-warning text-xs">
-            {warning}
+            {tr(warning)}
           </p>
         )}
         {currentFile ? (

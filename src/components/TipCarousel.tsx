@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import { useEffect, useState, useRef } from "react";
 import { ShieldCheck, Zap, Keyboard, Cpu, SlidersHorizontal } from "lucide-react";
 
@@ -44,6 +46,7 @@ const TIPS: Tip[] = [
 ];
 
 export default function TipCarousel() {
+  const { t: tr } = useTranslation();
   const [activeIdx, setActiveIdx] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -96,10 +99,10 @@ export default function TipCarousel() {
       >
         <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--selected)]">
           <IconComponent size={13} aria-hidden="true" />
-          {activeTip.category}
+          {tr(activeTip.category)}
         </div>
-        <h3 className="serif mt-1.5 text-lg leading-snug text-[var(--text)]">{activeTip.title}</h3>
-        <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{activeTip.description}</p>
+        <h3 className="serif mt-1.5 text-lg leading-snug text-[var(--text)]">{tr(activeTip.title)}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{tr(activeTip.description)}</p>
       </div>
 
       <div className="mt-3 flex items-center justify-center gap-1">
@@ -108,7 +111,7 @@ export default function TipCarousel() {
             key={idx}
             type="button"
             onClick={() => handleDotClick(idx)}
-            aria-label={`Show tip ${idx + 1} of ${TIPS.length}`}
+            aria-label={tr(`Show tip ${idx + 1} of ${TIPS.length}`)}
             aria-current={idx === activeIdx ? "true" : undefined}
             className="flex h-6 w-6 items-center justify-center rounded-full"
           >

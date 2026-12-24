@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "./LanguageProvider";
+
 import Link from "next/link";
 import OfflineStatus from "./OfflineStatus";
 import {
@@ -19,23 +21,19 @@ import {
 } from "lucide-react";
 
 export default function Footer() {
+  const { t: tr } = useTranslation();
   return (
     <footer className="w-full border-t border-[var(--border)] bg-[var(--bg)] text-[var(--text)] px-6 py-12 mt-16">
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-12 lg:px-2">
         {/* Brand Section */}
         <div className="md:col-span-5 space-y-6">
           <div>
-            <h2 className="display text-4xl">Reframe</h2>
-            <p className="text-xs text-[var(--muted)] mt-1">
-              Browser Video Studio
-            </p>
+            <h2 className="display text-4xl">{tr("Reframe")}</h2>
+            <p className="text-xs text-[var(--muted)] mt-1">{tr("Browser Video Studio")}</p>
           </div>
 
-          <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-md">
-            Professional video processing directly in your browser using{" "}
-            <span className="font-medium opacity-100">FFmpeg.wasm</span> — fast, private, and open
-            source.
-          </p>
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-md">{tr("Professional video processing directly in your browser using")}{" "}
+            <span className="font-medium opacity-100">{tr("FFmpeg.wasm")}</span>{tr(" — fast, private, and open source.")}</p>
 
           <div className="flex flex-wrap gap-2">
             {[
@@ -48,7 +46,7 @@ export default function Footer() {
                 className="flex items-center gap-1.5 px-3 py-1 rounded-pill border border-[var(--border)] text-2xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition-colors"
               >
                 {tag.icon}
-                {tag.label}
+                {tr(tag.label)}
               </span>
             ))}
           </div>
@@ -57,19 +55,17 @@ export default function Footer() {
 
         {/* Navigation */}
         <div className="md:col-span-3 space-y-5">
-          <h3 className="marker"><span aria-hidden="true">(</span>Navigation<span aria-hidden="true">)</span></h3>
+          <h3 className="marker"><span aria-hidden="true">(</span>{tr("Navigation")}<span aria-hidden="true">)</span></h3>
 
           <nav className="flex flex-col gap-3 text-sm">
             <a
               href="https://github.com/reframe-oss/reframe"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub repository"
+              aria-label={tr("GitHub repository")}
               className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors w-fit rounded"
             >
-              <Github size={14} />
-              GitHub
-              <ExternalLink size={10} className="opacity-60" />
+              <Github size={14} />{tr("GitHub")}<ExternalLink size={10} className="opacity-60" />
             </a>
 
             <Link
@@ -77,27 +73,21 @@ export default function Footer() {
               aria-label="Contact page"
               className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors w-fit rounded"
             >
-              <Mail size={14} />
-              Contact
-            </Link>
+              <Mail size={14} />{tr("Contact")}</Link>
 
             <Link
               href="/privacy"
               aria-label="Privacy policy"
               className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors w-fit rounded"
             >
-              <Lock size={14} />
-              Privacy Policy
-            </Link>
+              <Lock size={14} />{tr("Privacy Policy")}</Link>
 
             <Link
               href="/privacy#settings"
               aria-label="Settings: anonymous analytics"
               className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors w-fit rounded"
             >
-              <Settings size={14} />
-              Settings
-            </Link>
+              <Settings size={14} />{tr("Settings")}</Link>
 
             {/* Netlify's open source plan expects a publicly reachable Code of
                 Conduct. Points at the repo file rather than an in-site route,
@@ -106,12 +96,10 @@ export default function Footer() {
               href="https://github.com/reframe-oss/reframe/blob/main/CODE_OF_CONDUCT.md"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Code of Conduct"
+              aria-label={tr("Code of Conduct")}
               className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors w-fit rounded"
             >
-              <HeartHandshake size={14} />
-              Code of Conduct
-              <ExternalLink size={10} className="opacity-60" />
+              <HeartHandshake size={14} />{tr("Code of Conduct")}<ExternalLink size={10} className="opacity-60" />
             </a>
           </nav>
         </div>
@@ -121,24 +109,24 @@ export default function Footer() {
           {/* Newsletter */}
 
           <div className="space-y-3">
-            <h3 className="marker"><span aria-hidden="true">(</span>Updates<span aria-hidden="true">)</span></h3>
+            <h3 className="marker"><span aria-hidden="true">(</span>{tr("Updates")}<span aria-hidden="true">)</span></h3>
 
             <form
               className="flex items-center w-full sm:w-80 bg-[var(--surface)] border border-[var(--border)] rounded-pill px-4 focus-within:border-[var(--focus)] focus-within:ring-1 focus-within:ring-[var(--accent)] transition"
               onSubmit={(e) => e.preventDefault()}
-              aria-label="Newsletter signup"
+              aria-label={tr("Newsletter signup")}
             >
               <input
                 type="email"
                 required
-                placeholder="Enter your email"
-                aria-label="Email address"
+                placeholder={tr("Enter your email")}
+                aria-label={tr("Email address")}
                 className="w-full bg-transparent py-3 px-1 text-2xs font-semibold placeholder:text-[var(--muted)] outline-none focus:outline-none focus:ring-0 border-none"
               />
 
               <button
                 type="submit"
-                aria-label="Subscribe to updates"
+                aria-label={tr("Subscribe to updates")}
                 onMouseDown={(e) => e.preventDefault()}
                 className="text-[var(--text)] hover:text-[var(--text-secondary)] transition-colors p-2 rounded-full ml-1"
               >
@@ -150,7 +138,7 @@ export default function Footer() {
           {/* Community */}
 
           <div className="space-y-3">
-            <h3 className="marker"><span aria-hidden="true">(</span>Community<span aria-hidden="true">)</span></h3>
+            <h3 className="marker"><span aria-hidden="true">(</span>{tr("Community")}<span aria-hidden="true">)</span></h3>
 
             <div className="flex items-center gap-3 flex-wrap">
               {[
@@ -180,7 +168,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.label}
+                  aria-label={tr(social.label)}
                   className="relative group p-2.5 rounded-full border border-[var(--border)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] transition-colors "
                 >
                   <span className="opacity-70 group-hover:opacity-100">{social.icon}</span>
@@ -193,28 +181,18 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="max-w-[1440px] mx-auto mt-16 pt-8 border-t border-[var(--border)] flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[var(--muted)]">
-        <nav aria-label="Credits and license" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <span>© {new Date().getFullYear()} Reframe</span>
-          <a href="https://github.com/reframe-oss/reframe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">
-            MIT License
-          </a>
-          <a href="https://github.com/reframe-oss/reframe" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">
-            GitHub
-          </a>
+        <nav aria-label={tr("Credits and license")} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <span>© {new Date().getFullYear()}{tr(" Reframe")}</span>
+          <a href="https://github.com/reframe-oss/reframe/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">{tr("MIT License")}</a>
+          <a href="https://github.com/reframe-oss/reframe" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">{tr("GitHub")}</a>
           {/* Netlify's open source plan asks for this wording and link. */}
-          <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">
-            This site is powered by Netlify
-          </a>
-          <a href="https://snyk.io" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">
-            Security by Snyk
-          </a>
+          <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">{tr("This site is powered by Netlify")}</a>
+          <a href="https://snyk.io" target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] hover:text-[var(--text)] underline-offset-4 hover:underline transition-colors rounded">{tr("Security by Snyk")}</a>
         </nav>
 
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)]" />
-            Processing happens locally
-          </div>
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)]" />{tr("Processing happens locally")}</div>
 
           {/* Deploys by Netlify.
               The SVG is self-hosted rather than hotlinked from netlify.com on
@@ -228,13 +206,13 @@ export default function Footer() {
             href="https://www.netlify.com"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Deploys by Netlify"
+            aria-label={tr("Deploys by Netlify")}
             className="opacity-100  rounded"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/badges/netlify-badge-color-accent.svg"
-              alt="Deploys by Netlify"
+              alt={tr("Deploys by Netlify")}
               width={114}
               height={50}
             />

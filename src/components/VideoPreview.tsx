@@ -1,5 +1,7 @@
-/* eslint-disable jsx-a11y/no-noninteractive-tabindex, jsx-a11y/no-noninteractive-element-interactions */
 "use client";
+
+import { useTranslation } from "./LanguageProvider";
+/* eslint-disable jsx-a11y/no-noninteractive-tabindex, jsx-a11y/no-noninteractive-element-interactions */
 
 import { useEffect, useRef, useState, useCallback, RefObject } from "react";
 import { EditRecipe, TextOverlay, TimelineTrack, MultiTrackEditorState } from "@/lib/types";
@@ -38,6 +40,7 @@ export default function VideoPreview({
   multiTrackVideoRefs,
   cropEditor = null,
 }: Props) {
+  const { t: tr } = useTranslation();
   const lastId = useRef(0);
   const urlRef = useRef<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -264,15 +267,13 @@ export default function VideoPreview({
         className="frame-reveal relative aspect-video w-full overflow-hidden rounded-[4px] border border-[var(--viewer-frame)] bg-[var(--viewer)]"
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        aria-label="Video preview (press Space to play/pause)"
+        aria-label={tr("Video preview (press Space to play/pause)")}
       >
         {isLoading && (
           <div
             className="absolute inset-0 flex items-center justify-center text-xs text-white/60"
             role="status"
-          >
-            Loading preview…
-          </div>
+          >{tr("Loading preview…")}</div>
         )}
         {/* The video itself is never transitioned or animated. */}
         <video
@@ -297,7 +298,7 @@ export default function VideoPreview({
 
         {/* Phase 1 MVP: Multi-track overlay rendering */}
         {multiTrackState && multiTrackVideoRefs && multiTrackState.timelineTracks.length > 1 && (
-          <div className="absolute inset-0 pointer-events-none" role="region" aria-label="Multi-track overlay layers">
+          <div className="absolute inset-0 pointer-events-none" role="region" aria-label={tr("Multi-track overlay layers")}>
             {multiTrackState.timelineTracks
               .filter((track) => track.visible && track.type === "video" && track.source && track.zIndex > 0)
               .sort((a, b) => a.zIndex - b.zIndex)
@@ -378,7 +379,7 @@ export default function VideoPreview({
           >
             {SAFE_AREAS.map((area) => (
               <div key={area.label} className="absolute border border-dashed border-amber-300/80" style={{ inset: area.inset }}>
-                <span className="absolute left-1 top-0.5 text-[10px] leading-none text-amber-200/90">{area.label}</span>
+                <span className="absolute left-1 top-0.5 text-[10px] leading-none text-amber-200/90">{tr(area.label)}</span>
               </div>
             ))}
           </div>
@@ -421,7 +422,7 @@ export default function VideoPreview({
 
       {/* Viewer toolbar: below the picture so controls never cover the video. */}
       {!isLoading && (
-        <div role="toolbar" aria-label="Preview tools" className="mt-3 flex flex-wrap items-center gap-1.5">
+        <div role="toolbar" aria-label={tr("Preview tools")} className="mt-3 flex flex-wrap items-center gap-1.5">
           {recipe && (
             <>
               <button
@@ -432,11 +433,9 @@ export default function VideoPreview({
                 }}
                 className={toolButton(showOverlay)}
                 aria-pressed={showOverlay}
-                title="Show how the output frame crops or letterboxes the video"
+                title={tr("Show how the output frame crops or letterboxes the video")}
               >
-                <Frame size={14} aria-hidden="true" />
-                Framing guide
-              </button>
+                <Frame size={14} aria-hidden="true" />{tr("Framing guide")}</button>
               <button
                 type="button"
                 onClick={() => {
@@ -445,11 +444,9 @@ export default function VideoPreview({
                 }}
                 className={toolButton(showSafeArea)}
                 aria-pressed={showSafeArea}
-                title="Show 90% and 80% safe areas inside the output frame (not exported)"
+                title={tr("Show 90% and 80% safe areas inside the output frame (not exported)")}
               >
-                <SquareDashed size={14} aria-hidden="true" />
-                Safe area
-              </button>
+                <SquareDashed size={14} aria-hidden="true" />{tr("Safe area")}</button>
               <button
                 type="button"
                 onClick={() => {
@@ -458,11 +455,9 @@ export default function VideoPreview({
                 }}
                 className={toolButton(showGridOverlay)}
                 aria-pressed={showGridOverlay}
-                title="Rule-of-thirds grid"
+                title={tr("Rule-of-thirds grid")}
               >
-                <Grid3x3 size={14} aria-hidden="true" />
-                Grid
-              </button>
+                <Grid3x3 size={14} aria-hidden="true" />{tr("Grid")}</button>
               <button
                 type="button"
                 onClick={() => {
@@ -471,11 +466,9 @@ export default function VideoPreview({
                 }}
                 className={toolButton(showComparison)}
                 aria-pressed={showComparison}
-                title="Compare the original with your adjustments side by side"
+                title={tr("Compare the original with your adjustments side by side")}
               >
-                <Columns2 size={14} aria-hidden="true" />
-                Compare
-              </button>
+                <Columns2 size={14} aria-hidden="true" />{tr("Compare")}</button>
             </>
           )}
           <button
@@ -485,11 +478,9 @@ export default function VideoPreview({
               handleGrabFrame();
             }}
             className="btn btn-ghost btn-sm ml-auto"
-            title="Download the current frame as a PNG"
+            title={tr("Download the current frame as a PNG")}
           >
-            <Camera size={14} aria-hidden="true" />
-            Save frame
-          </button>
+            <Camera size={14} aria-hidden="true" />{tr("Save frame")}</button>
         </div>
       )}
 
